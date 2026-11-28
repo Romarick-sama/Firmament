@@ -1,0 +1,14 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+data-src/bsc5-orig.json
+__pycache__/
+dist/
+core/build/
+.cxx/
+app/.cxx/
+.pytest_cache/

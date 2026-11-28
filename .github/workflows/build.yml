@@ -1,0 +1,50 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  core:
+    name: Cœur C + tests Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r python/requirements.txt
+      - name: Compilation du cœur C
+        run: cmake -S core -B core/build -DCMAKE_BUILD_TYPE=Release && cmake --build core/build
+      - name: Données à jour (constellations.json → assets)
+        run: python tools/build_data.py && git diff --exit-code app/src/main/assets
+      - name: Tests (référence astronomy-engine)
+        run: pytest python/tests -q
+      - name: Aperçus d'écran
+        run: python tools/preview.py --out preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apercus
+          path: preview/
+
+  android:
+    name: Application Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Pont JNI compilé pour l'ordinateur (test JVM)
+        run: cmake -S app/src/main/cpp -B build/host-jni -DCMAKE_BUILD_TYPE=Release && cmake --build build/host-jni
+      - name: Tests et APK
+        run: ./gradlew testDebugUnitTest assembleDebug assembleRelease --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmament-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release.apk

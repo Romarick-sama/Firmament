@@ -1,0 +1,219 @@
+# Noms propres d'étoiles (noms officiels de l'UAI + usages français).
+# Format : désignation | nom principal | alias séparés par des virgules
+# Ce fichier est converti en app/src/main/assets/star_names.json par tools/build_data.py
+CMa:alp | Sirius |
+Car:alp | Canopus |
+Boo:alp | Arcturus |
+Cen:alp | Rigil Kentaurus | Alpha du Centaure, Toliman
+Lyr:alp | Véga | Vega
+Aur:alp | Capella | La Chèvre
+Ori:bet | Rigel |
+CMi:alp | Procyon |
+Eri:alp | Achernar |
+Ori:alp | Bételgeuse | Betelgeuse
+Cen:bet | Hadar | Agena
+Aql:alp | Altaïr | Altair
+Cru:alp | Acrux |
+Tau:alp | Aldébaran | Aldebaran
+Sco:alp | Antarès | Antares
+Vir:alp | Spica | L'Épi, Epi
+Gem:bet | Pollux |
+PsA:alp | Fomalhaut |
+Cyg:alp | Deneb |
+Cru:bet | Mimosa |
+Leo:alp | Régulus | Regulus
+CMa:eps | Adhara |
+Gem:alp | Castor |
+Cru:gam | Gacrux |
+Sco:lam | Shaula |
+Ori:gam | Bellatrix |
+Tau:bet | Elnath |
+Car:bet | Miaplacidus |
+Ori:eps | Alnilam |
+Gru:alp | Alnair |
+Ori:zet | Alnitak |
+UMa:eps | Alioth |
+UMa:alp | Dubhe |
+Per:alp | Mirfak |
+CMa:del | Wezen |
+Sco:the | Sargas |
+Sgr:eps | Kaus Australis |
+Car:eps | Avior |
+UMa:eta | Alkaid | Benetnasch
+Aur:bet | Menkalinan |
+TrA:alp | Atria |
+Gem:gam | Alhena |
+Pav:alp | Peacock |
+Vel:del | Alsephina |
+CMa:bet | Mirzam |
+Hya:alp | Alphard |
+UMi:alp | Polaris | Étoile polaire, Polaire
+Ari:alp | Hamal |
+Leo:gam | Algieba |
+Cet:bet | Diphda | Deneb Kaitos
+UMa:zet | Mizar |
+UMa:80 | Alcor |
+Sgr:sig | Nunki |
+Cen:the | Menkent |
+And:bet | Mirach |
+And:alp | Alpheratz | Sirrah
+Oph:alp | Rasalhague |
+UMi:bet | Kochab |
+Ori:kap | Saiph |
+Leo:bet | Denebola |
+Per:bet | Algol |
+Gru:bet | Tiaki |
+Cen:gam | Muhlifain |
+Car:iot | Aspidiske |
+Vel:lam | Suhail |
+CrB:alp | Alphecca | Gemma
+Ori:del | Mintaka |
+Cyg:gam | Sadr |
+Dra:gam | Eltanin |
+Cas:alp | Schedar |
+Pup:zet | Naos |
+And:gam | Almach |
+Cas:bet | Caph |
+Boo:eps | Izar |
+Sco:del | Dschubba |
+Sco:eps | Larawag |
+UMa:bet | Merak |
+Phe:alp | Ankaa |
+Sco:kap | Girtab |
+Peg:eps | Enif |
+Peg:bet | Scheat |
+Oph:eta | Sabik |
+UMa:gam | Phecda |
+CMa:eta | Aludra |
+Peg:alp | Markab |
+Cet:alp | Menkar |
+Leo:del | Zosma |
+Sco:bet | Acrab |
+Lep:alp | Arneb |
+Crv:gam | Gienah |
+Ser:alp | Unukalhai |
+Her:alp | Rasalgethi |
+Dra:alp | Thuban |
+Cyg:bet | Albireo |
+Cet:omi | Mira |
+Tau:eta | Alcyone | Pléiades, Pleiades
+Vir:eps | Vindemiatrix |
+Vir:gam | Porrima |
+Lib:alp | Zubenelgenubi |
+Lib:bet | Zubeneschamali |
+UMa:del | Megrez |
+CVn:alp | Cor Caroli |
+Cap:alp | Algedi |
+Cap:del | Deneb Algedi |
+Aqr:alp | Sadalmelik |
+Aqr:bet | Sadalsuud |
+Cep:alp | Alderamin |
+Cep:gam | Errai |
+Cas:del | Ruchbah |
+Her:bet | Kornephoros |
+Ari:gam | Mesarthim |
+Ari:bet | Sheratan |
+Peg:gam | Algenib |
+Peg:zet | Homam |
+Cap:gam | Nashira |
+Aql:gam | Tarazed |
+Aql:bet | Alshain |
+Del:alp | Sualocin |
+Del:bet | Rotanev |
+Eri:bet | Cursa |
+Eri:gam | Zaurak |
+Eri:the | Acamar |
+Eri:eps | Ran |
+Crt:alp | Alkes |
+Crv:alp | Alchiba |
+Crv:bet | Kraz |
+Crv:del | Algorab |
+Cnc:alp | Acubens |
+Cnc:bet | Tarf |
+Cnc:del | Asellus Australis |
+Cnc:gam | Asellus Borealis |
+LMi:46 | Praecipua |
+UMa:xi | Alula Australis |
+UMa:lam | Tania Borealis |
+UMa:iot | Talitha |
+Sgr:del | Kaus Media |
+Sgr:lam | Kaus Borealis |
+Sgr:zet | Ascella |
+Sgr:pi | Albaldah |
+Sgr:alp | Rukbat |
+Sgr:gam | Alnasl |
+Sco:ups | Lesath |
+Sco:sig | Alniyat |
+Aur:iot | Hassaleh |
+Aur:eps | Almaaz |
+Aur:eta | Haedus |
+CMa:zet | Furud |
+CMa:gam | Muliphein |
+CMi:bet | Gomeisa |
+Gem:del | Wasat |
+Gem:eps | Mebsuta |
+Gem:mu | Tejat |
+Gem:eta | Propus |
+Gem:zet | Mekbuda |
+Gem:xi | Alzirr |
+Leo:the | Chertan |
+Leo:zet | Adhafera |
+Leo:mu | Rasalas |
+Leo:lam | Alterf |
+Boo:bet | Nekkar |
+Boo:gam | Seginus |
+Boo:eta | Muphrid |
+Oph:del | Yed Prior |
+Oph:eps | Yed Posterior |
+Oph:bet | Cebalrai |
+Oph:lam | Marfik |
+Her:del | Sarin |
+Aqr:del | Skat |
+Aqr:the | Ancha |
+Aqr:eps | Albali |
+Aqr:gam | Sadachbia |
+Peg:eta | Matar |
+Peg:the | Biham |
+Peg:mu | Sadalbari |
+Psc:alp | Alrescha |
+Psc:bet | Fumalsamakah |
+Psc:eta | Alpherg |
+And:xi | Adhil |
+Ari:del | Botein |
+Per:xi | Menkib |
+Per:omi | Atik |
+Per:rho | Gorgonea Tertia |
+Per:eta | Miram |
+Tau:17 | Electra |
+Tau:20 | Maia |
+Tau:23 | Merope |
+Tau:19 | Taygeta |
+Tau:27 | Atlas |
+Tau:28 | Pleione |
+Tau:16 | Celaeno |
+Tau:eps | Ain |
+Tau:zet | Tianguan |
+Tau:gam | Prima Hyadum |
+Ori:lam | Meissa |
+Ori:iot | Hatysa |
+Ori:pi3 | Tabit |
+Lep:bet | Nihal |
+Col:alp | Phact |
+Col:bet | Wazn |
+Gru:gam | Aldhanab |
+Cas:eta | Achird |
+Cas:eps | Segin |
+Cep:bet | Alfirk |
+Lyr:bet | Sheliak |
+Lyr:gam | Sulafat |
+Cyg:del | Fawaris |
+Cyg:eps | Aljanah |
+Dra:bet | Rastaban |
+Dra:del | Altais |
+Dra:zet | Aldhibah |
+Dra:iot | Edasich |
+Dra:lam | Giausar |
+Dra:xi | Grumium |
+Dra:eps | Tyl |
+UMi:gam | Pherkad |
+UMi:del | Yildun |

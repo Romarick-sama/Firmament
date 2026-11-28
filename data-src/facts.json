@@ -1,0 +1,759 @@
+{
+  "_about": "Fiches de connaissances du projet Firmament, rédigées pour le projet (CC0 / domaine public). Les nombres de lunes évoluent avec les découvertes : arrondis volontairement.",
+  "bodies": {
+    "Sun": {
+      "type": "Étoile naine jaune (G2 V)",
+      "facts": [
+        "Diamètre : 1 392 700 km (109 fois la Terre)",
+        "Contient 99,86 % de la masse du système solaire",
+        "Température de surface : 5 500 °C ; cœur : 15 millions °C",
+        "Âge : 4,6 milliards d'années",
+        "Sa lumière met 8 min 20 s à nous parvenir"
+      ]
+    },
+    "Moon": {
+      "type": "Satellite naturel de la Terre",
+      "facts": [
+        "Diamètre : 3 474 km (un quart de la Terre)",
+        "Distance moyenne : 384 400 km",
+        "Fait le tour de la Terre en 27,3 jours ; lunaison de 29,5 jours",
+        "Montre toujours la même face à la Terre",
+        "12 astronautes y ont marché entre 1969 et 1972 (programme Apollo)"
+      ]
+    },
+    "Mercury": {
+      "type": "Planète tellurique",
+      "facts": [
+        "Connue depuis l'Antiquité",
+        "Plus petite planète et la plus proche du Soleil (0,39 UA)",
+        "Diamètre : 4 879 km",
+        "Une année = 88 jours ; un jour solaire = 176 jours terrestres",
+        "Aucune lune ; températures de −173 °C à 427 °C"
+      ]
+    },
+    "Venus": {
+      "type": "Planète tellurique",
+      "facts": [
+        "Connue depuis l'Antiquité (« l'étoile du Berger »)",
+        "Objet le plus brillant du ciel après le Soleil et la Lune",
+        "Diamètre : 12 104 km, presque celui de la Terre",
+        "Tourne à l'envers, en 243 jours ; son année ne dure que 225 jours",
+        "Planète la plus chaude : 464 °C sous une atmosphère de CO₂"
+      ]
+    },
+    "Mars": {
+      "type": "Planète tellurique",
+      "facts": [
+        "Connue depuis l'Antiquité (« la planète rouge »)",
+        "Diamètre : 6 779 km (environ la moitié de la Terre)",
+        "Une année = 687 jours ; un jour = 24 h 37 min",
+        "2 lunes, Phobos et Deimos, découvertes par Asaph Hall en 1877",
+        "Abrite Olympus Mons, le plus grand volcan connu (≈ 22 km de haut)"
+      ]
+    },
+    "Jupiter": {
+      "type": "Planète géante gazeuse",
+      "facts": [
+        "Connue depuis l'Antiquité",
+        "Plus grande planète : diamètre de 139 820 km (11 fois la Terre)",
+        "Une année = 11,9 ans ; un jour = 9 h 56 min",
+        "Plus de 90 lunes ; les 4 plus grandes vues par Galilée en 1610",
+        "Sa Grande Tache rouge est une tempête plus grande que la Terre"
+      ]
+    },
+    "Saturn": {
+      "type": "Planète géante gazeuse",
+      "facts": [
+        "Connue depuis l'Antiquité",
+        "Anneaux aperçus par Galilée (1610), compris par Huygens (1655)",
+        "Diamètre : 116 460 km ; si peu dense qu'elle flotterait sur l'eau",
+        "Une année = 29,5 ans ; un jour = 10 h 33 min",
+        "Plus de 250 lunes, dont Titan, plus grande que Mercure"
+      ]
+    },
+    "Uranus": {
+      "type": "Planète géante de glaces",
+      "facts": [
+        "Découverte le 13 mars 1781 par William Herschel",
+        "Première planète découverte au télescope",
+        "Couchée sur le côté : son axe est incliné de 98°",
+        "Diamètre : 50 724 km ; une année = 84 ans",
+        "À peine visible à l'œil nu, sous un ciel très noir"
+      ]
+    },
+    "Neptune": {
+      "type": "Planète géante de glaces",
+      "facts": [
+        "Découverte le 23 septembre 1846 par Johann Galle",
+        "Sa position avait été prédite par le calcul par Urbain Le Verrier",
+        "Planète la plus lointaine : 30 UA du Soleil",
+        "Diamètre : 49 244 km ; une année = 165 ans",
+        "Vents les plus rapides du système solaire (≈ 2 000 km/h) ; invisible à l'œil nu"
+      ]
+    }
+  },
+  "stars": {
+    "CMa:alp": [
+      "Étoile la plus brillante du ciel nocturne",
+      "Accompagnée d'une naine blanche, Sirius B, découverte en 1862 par Alvan Clark"
+    ],
+    "Car:alp": [
+      "Deuxième étoile la plus brillante du ciel",
+      "Utilisée par les sondes spatiales pour s'orienter",
+      "À environ 310 années-lumière"
+    ],
+    "Boo:alp": [
+      "Étoile la plus brillante de l'hémisphère nord céleste",
+      "Géante orange 25 fois plus grande que le Soleil"
+    ],
+    "Cen:alp": [
+      "Système stellaire le plus proche du Soleil (4,4 années-lumière)",
+      "Proxima du Centaure, sa petite compagne, est l'étoile la plus proche de nous"
+    ],
+    "Lyr:alp": [
+      "Étoile de référence de la magnitude 0",
+      "Était l'étoile polaire il y a 14 000 ans et le redeviendra vers l'an 13 700"
+    ],
+    "Aur:alp": [
+      "En réalité deux paires d'étoiles : deux géantes jaunes et deux naines rouges"
+    ],
+    "Ori:bet": [
+      "Supergéante bleue, environ 100 000 fois plus lumineuse que le Soleil",
+      "À environ 860 années-lumière"
+    ],
+    "CMi:alp": [
+      "Une des étoiles les plus proches (11,5 années-lumière)",
+      "Accompagnée d'une naine blanche"
+    ],
+    "Ori:alp": [
+      "Supergéante rouge : placée au centre du système solaire, elle dépasserait l'orbite de Mars",
+      "À environ 550 années-lumière (distance encore incertaine)",
+      "Finira en supernova (d'ici quelques centaines de milliers d'années)",
+      "Sa baisse d'éclat en 2019-2020 a été appelée la « Grande Gradation »"
+    ],
+    "Aql:alp": [
+      "Tourne sur elle-même en 9 heures environ, ce qui l'aplatit nettement"
+    ],
+    "Tau:alp": [
+      "L'« œil » du Taureau, devant l'amas des Hyades (qui est plus lointain)",
+      "La sonde Pioneer 10 file dans sa direction"
+    ],
+    "Sco:alp": [
+      "Son nom signifie « rival de Mars » à cause de sa couleur",
+      "Supergéante rouge environ 700 fois plus grande que le Soleil",
+      "À environ 550 années-lumière"
+    ],
+    "Vir:alp": [
+      "Couple de deux étoiles bleues très proches, qui tournent l'une autour de l'autre en 4 jours",
+      "À environ 250 années-lumière"
+    ],
+    "Gem:bet": [
+      "Géante orange, entourée d'une planète découverte en 2006"
+    ],
+    "PsA:alp": [
+      "Entourée d'un vaste anneau de poussières"
+    ],
+    "Cyg:alp": [
+      "Une des étoiles les plus lumineuses connues, très lointaine",
+      "Forme le Triangle d'été avec Véga et Altaïr",
+      "À environ 2 600 années-lumière"
+    ],
+    "Leo:alp": [
+      "Tourne si vite sur elle-même qu'elle est fortement aplatie"
+    ],
+    "Gem:alp": [
+      "Système de six étoiles, groupées en trois paires"
+    ],
+    "UMi:alp": [
+      "Indique le nord à moins d'un degré près",
+      "À environ 430 années-lumière",
+      "Sa hauteur au-dessus de l'horizon est égale à votre latitude"
+    ],
+    "Per:bet": [
+      "Variable à éclipses : son éclat baisse nettement tous les 2,87 jours",
+      "Surnommée « l'étoile du Démon »"
+    ],
+    "Cet:omi": [
+      "« La Merveilleuse » : passe de visible à invisible à l'œil nu en environ 11 mois",
+      "Première étoile variable reconnue (David Fabricius, 1596)"
+    ],
+    "UMa:zet": [
+      "Forme avec Alcor un couple visible à l'œil nu, ancien test de bonne vue",
+      "Première étoile double découverte au télescope (vers 1617)"
+    ],
+    "UMa:80": [
+      "Compagne de Mizar, séparable à l'œil nu"
+    ],
+    "Cyg:bet": [
+      "Superbe étoile double au télescope : une orange et une bleue"
+    ],
+    "Tau:eta": [
+      "Étoile la plus brillante de l'amas des Pléiades (M45), à environ 440 années-lumière",
+      "Les Pléiades sont visibles à l'œil nu : on y compte 6 à 7 étoiles"
+    ],
+    "Dra:alp": [
+      "Était l'étoile polaire à l'époque de la construction des pyramides d'Égypte"
+    ],
+    "Cas:bet": [
+      "Avec Alpheratz, sert de repère pour l'équinoxe de printemps"
+    ],
+    "Cru:alp": [
+      "Pied de la Croix du Sud, qui indique la direction du pôle Sud céleste"
+    ],
+    "Peg:alp": [
+      "Un des quatre coins du « Grand carré de Pégase »"
+    ],
+    "And:alp": [
+      "Coin du « Grand carré de Pégase », bien qu'elle appartienne à Andromède"
+    ],
+    "Lyr:bet": [
+      "Variable à éclipses : deux étoiles si proches qu'elles échangent de la matière"
+    ],
+    "Ori:zet": [
+      "Étoile de la ceinture d'Orion, près de la nébuleuse de la Tête de Cheval"
+    ],
+    "Ori:eps": [
+      "Étoile centrale de la ceinture d'Orion, supergéante bleue"
+    ],
+    "Ori:del": [
+      "Étoile de la ceinture d'Orion, presque exactement sur l'équateur céleste"
+    ],
+    "Sgr:eps": [
+      "Étoile la plus brillante du Sagittaire, dans la « Théière »"
+    ],
+    "Eri:alp": [
+      "Une des étoiles les plus aplaties connues, à cause de sa rotation rapide"
+    ],
+    "Cen:bet": [
+      "Avec Alpha du Centaure, pointe vers la Croix du Sud",
+      "À environ 390 années-lumière"
+    ],
+    "Car:bet": [
+      "Visible seulement depuis l'hémisphère sud et les tropiques"
+    ],
+    "Sco:lam": [
+      "Le « dard » du Scorpion"
+    ],
+    "UMa:alp": [
+      "Avec Merak, indique la direction de l'étoile Polaire"
+    ],
+    "UMa:bet": [
+      "Avec Dubhe, indique la direction de l'étoile Polaire"
+    ],
+    "Leo:bet": [
+      "La « queue » du Lion"
+    ],
+    "Ori:gam": [
+      "À environ 250 années-lumière",
+      "Son nom signifie « la guerrière »"
+    ]
+  },
+  "constellations": {
+    "_origin_codes": "P = Ptolémée, A = Navire Argo de Ptolémée découpé par Lacaille, L = Lacaille, H = Hevelius, K = Keyser et de Houtman, PL = Plancius",
+    "And": {
+      "origin": "P",
+      "area": 722,
+      "facts": [
+        "Contient la galaxie d'Andromède (M31), objet le plus lointain visible à l'œil nu (2,5 millions d'années-lumière)"
+      ]
+    },
+    "Ant": {
+      "origin": "L",
+      "area": 239
+    },
+    "Aps": {
+      "origin": "K",
+      "area": 206
+    },
+    "Aqr": {
+      "origin": "P",
+      "area": 980,
+      "zodiac": true
+    },
+    "Aql": {
+      "origin": "P",
+      "area": 652,
+      "facts": [
+        "Altaïr fait partie du Triangle d'été"
+      ]
+    },
+    "Ara": {
+      "origin": "P",
+      "area": 237
+    },
+    "Ari": {
+      "origin": "P",
+      "area": 441,
+      "zodiac": true
+    },
+    "Aur": {
+      "origin": "P",
+      "area": 657
+    },
+    "Boo": {
+      "origin": "P",
+      "area": 907,
+      "facts": [
+        "Pour trouver Arcturus, prolongez la courbe du manche de la Grande Ourse"
+      ]
+    },
+    "Cae": {
+      "origin": "L",
+      "area": 125
+    },
+    "Cam": {
+      "origin": "PL",
+      "area": 757
+    },
+    "Cnc": {
+      "origin": "P",
+      "area": 506,
+      "zodiac": true,
+      "facts": [
+        "Contient l'amas de la Ruche (M44), visible à l'œil nu loin des villes"
+      ]
+    },
+    "CVn": {
+      "origin": "H",
+      "area": 465,
+      "facts": [
+        "Contient la galaxie du Tourbillon (M51)"
+      ]
+    },
+    "CMa": {
+      "origin": "P",
+      "area": 380,
+      "facts": [
+        "Contient Sirius, l'étoile la plus brillante du ciel nocturne"
+      ]
+    },
+    "CMi": {
+      "origin": "P",
+      "area": 183
+    },
+    "Cap": {
+      "origin": "P",
+      "area": 414,
+      "zodiac": true
+    },
+    "Car": {
+      "origin": "A",
+      "area": 494,
+      "facts": [
+        "Contient la nébuleuse de la Carène, une des plus grandes du ciel"
+      ]
+    },
+    "Cas": {
+      "origin": "P",
+      "area": 598,
+      "facts": [
+        "Son « W » est à l'opposé de la Grande Ourse par rapport à l'étoile Polaire"
+      ]
+    },
+    "Cen": {
+      "origin": "P",
+      "area": 1060,
+      "facts": [
+        "Contient Omega Centauri, le plus grand amas globulaire de notre galaxie"
+      ]
+    },
+    "Cep": {
+      "origin": "P",
+      "area": 588
+    },
+    "Cet": {
+      "origin": "P",
+      "area": 1231,
+      "facts": [
+        "Contient Mira, première étoile variable reconnue"
+      ]
+    },
+    "Cha": {
+      "origin": "K",
+      "area": 132
+    },
+    "Cir": {
+      "origin": "L",
+      "area": 93
+    },
+    "Col": {
+      "origin": "PL1592",
+      "area": 270
+    },
+    "Com": {
+      "origin": "VOPEL",
+      "area": 386,
+      "facts": [
+        "Contient l'amas de galaxies de la Chevelure, dans sa direction"
+      ]
+    },
+    "CrA": {
+      "origin": "P",
+      "area": 128
+    },
+    "CrB": {
+      "origin": "P",
+      "area": 179
+    },
+    "Crv": {
+      "origin": "P",
+      "area": 184
+    },
+    "Crt": {
+      "origin": "P",
+      "area": 282
+    },
+    "Cru": {
+      "origin": "CRUX",
+      "area": 68,
+      "facts": [
+        "Plus petite des 88 constellations",
+        "Figure sur les drapeaux de l'Australie, de la Nouvelle-Zélande et du Brésil"
+      ]
+    },
+    "Cyg": {
+      "origin": "P",
+      "area": 804,
+      "facts": [
+        "Ses étoiles principales forment la « Croix du Nord »",
+        "Deneb fait partie du Triangle d'été"
+      ]
+    },
+    "Del": {
+      "origin": "P",
+      "area": 189
+    },
+    "Dor": {
+      "origin": "K",
+      "area": 179,
+      "facts": [
+        "Contient l'essentiel du Grand Nuage de Magellan, galaxie voisine de la nôtre"
+      ]
+    },
+    "Dra": {
+      "origin": "P",
+      "area": 1083,
+      "facts": [
+        "Contient le pôle nord de l'écliptique"
+      ]
+    },
+    "Equ": {
+      "origin": "P",
+      "area": 72,
+      "facts": [
+        "Deuxième plus petite constellation"
+      ]
+    },
+    "Eri": {
+      "origin": "P",
+      "area": 1138,
+      "facts": [
+        "Le fleuve céleste s'étend sur près de 60° de déclinaison"
+      ]
+    },
+    "For": {
+      "origin": "L",
+      "area": 398,
+      "facts": [
+        "Le champ profond Hubble Ultra Deep Field a été photographié dans sa direction"
+      ]
+    },
+    "Gem": {
+      "origin": "P",
+      "area": 514,
+      "zodiac": true,
+      "facts": [
+        "Radiant des Géminides, essaim d'étoiles filantes de la mi-décembre"
+      ]
+    },
+    "Gru": {
+      "origin": "K",
+      "area": 366
+    },
+    "Her": {
+      "origin": "P",
+      "area": 1225,
+      "facts": [
+        "Contient le grand amas globulaire M13"
+      ]
+    },
+    "Hor": {
+      "origin": "L",
+      "area": 249
+    },
+    "Hya": {
+      "origin": "P",
+      "area": 1303,
+      "facts": [
+        "Plus grande des 88 constellations"
+      ]
+    },
+    "Hyi": {
+      "origin": "K",
+      "area": 243
+    },
+    "Ind": {
+      "origin": "K",
+      "area": 294
+    },
+    "Lac": {
+      "origin": "H",
+      "area": 201
+    },
+    "Leo": {
+      "origin": "P",
+      "area": 947,
+      "zodiac": true,
+      "facts": [
+        "Radiant des Léonides, étoiles filantes de la mi-novembre"
+      ]
+    },
+    "LMi": {
+      "origin": "H",
+      "area": 232
+    },
+    "Lep": {
+      "origin": "P",
+      "area": 290
+    },
+    "Lib": {
+      "origin": "P",
+      "area": 538,
+      "zodiac": true,
+      "facts": [
+        "Seule constellation du zodiaque à représenter un objet"
+      ]
+    },
+    "Lup": {
+      "origin": "P",
+      "area": 334
+    },
+    "Lyn": {
+      "origin": "H",
+      "area": 545,
+      "facts": [
+        "Nommée ainsi car il faudrait des « yeux de lynx » pour la voir"
+      ]
+    },
+    "Lyr": {
+      "origin": "P",
+      "area": 286,
+      "facts": [
+        "Contient la nébuleuse de la Lyre (M57)",
+        "Radiant des Lyrides, étoiles filantes de fin avril"
+      ]
+    },
+    "Men": {
+      "origin": "L",
+      "area": 153,
+      "facts": [
+        "Contient une partie du Grand Nuage de Magellan"
+      ]
+    },
+    "Mic": {
+      "origin": "L",
+      "area": 210
+    },
+    "Mon": {
+      "origin": "PL",
+      "area": 482
+    },
+    "Mus": {
+      "origin": "K",
+      "area": 138
+    },
+    "Nor": {
+      "origin": "L",
+      "area": 165
+    },
+    "Oct": {
+      "origin": "L",
+      "area": 291,
+      "facts": [
+        "Contient le pôle Sud céleste"
+      ]
+    },
+    "Oph": {
+      "origin": "P",
+      "area": 948,
+      "facts": [
+        "Traversée par l'écliptique : le Soleil y passe de fin novembre à mi-décembre, sans faire partie du zodiaque traditionnel"
+      ]
+    },
+    "Ori": {
+      "origin": "P",
+      "area": 594,
+      "facts": [
+        "Visible depuis presque toute la Terre",
+        "Sous la ceinture, la nébuleuse d'Orion (M42) est visible à l'œil nu"
+      ]
+    },
+    "Pav": {
+      "origin": "K",
+      "area": 378
+    },
+    "Peg": {
+      "origin": "P",
+      "area": 1121,
+      "facts": [
+        "Son « Grand carré » est un repère de l'automne"
+      ]
+    },
+    "Per": {
+      "origin": "P",
+      "area": 615,
+      "facts": [
+        "Radiant des Perséides, étoiles filantes de la mi-août",
+        "Contient Algol, « l'étoile du Démon »"
+      ]
+    },
+    "Phe": {
+      "origin": "K",
+      "area": 469
+    },
+    "Pic": {
+      "origin": "L",
+      "area": 247
+    },
+    "Psc": {
+      "origin": "P",
+      "area": 889,
+      "zodiac": true,
+      "facts": [
+        "Contient le point vernal : le Soleil y est à l'équinoxe de printemps"
+      ]
+    },
+    "PsA": {
+      "origin": "P",
+      "area": 245
+    },
+    "Pup": {
+      "origin": "A",
+      "area": 673
+    },
+    "Pyx": {
+      "origin": "L",
+      "area": 221
+    },
+    "Ret": {
+      "origin": "L",
+      "area": 114
+    },
+    "Sge": {
+      "origin": "P",
+      "area": 80
+    },
+    "Sgr": {
+      "origin": "P",
+      "area": 867,
+      "zodiac": true,
+      "facts": [
+        "Le centre de notre galaxie (et son trou noir) se trouve dans sa direction",
+        "Ses étoiles principales dessinent une « Théière »"
+      ]
+    },
+    "Sco": {
+      "origin": "P",
+      "area": 497,
+      "zodiac": true,
+      "facts": [
+        "Une des rares constellations qui ressemble vraiment à ce qu'elle représente"
+      ]
+    },
+    "Scl": {
+      "origin": "L",
+      "area": 475,
+      "facts": [
+        "Contient le pôle sud galactique"
+      ]
+    },
+    "Sct": {
+      "origin": "H",
+      "area": 109,
+      "facts": [
+        "Contient l'amas du Canard sauvage (M11)"
+      ]
+    },
+    "Ser": {
+      "origin": "P",
+      "area": 637,
+      "facts": [
+        "Seule constellation coupée en deux parties, de part et d'autre d'Ophiuchus"
+      ]
+    },
+    "Sex": {
+      "origin": "H",
+      "area": 314
+    },
+    "Tau": {
+      "origin": "P",
+      "area": 797,
+      "zodiac": true,
+      "facts": [
+        "Contient les amas des Pléiades (M45) et des Hyades",
+        "Contient la nébuleuse du Crabe (M1), reste de la supernova de 1054"
+      ]
+    },
+    "Tel": {
+      "origin": "L",
+      "area": 252
+    },
+    "Tri": {
+      "origin": "P",
+      "area": 132,
+      "facts": [
+        "Contient la galaxie du Triangle (M33)"
+      ]
+    },
+    "TrA": {
+      "origin": "K",
+      "area": 110
+    },
+    "Tuc": {
+      "origin": "K",
+      "area": 295,
+      "facts": [
+        "Contient le Petit Nuage de Magellan et l'amas globulaire 47 Toucan"
+      ]
+    },
+    "UMa": {
+      "origin": "P",
+      "area": 1280,
+      "facts": [
+        "Ses sept étoiles les plus brillantes forment la « Casserole » (Grand Chariot)",
+        "Prolongez le bord de la casserole (Merak → Dubhe) de 5 fois pour trouver la Polaire"
+      ]
+    },
+    "UMi": {
+      "origin": "P",
+      "area": 256,
+      "facts": [
+        "Contient l'étoile Polaire, au bout de la queue"
+      ]
+    },
+    "Vel": {
+      "origin": "A",
+      "area": 500
+    },
+    "Vir": {
+      "origin": "P",
+      "area": 1294,
+      "zodiac": true,
+      "facts": [
+        "Deuxième plus grande constellation",
+        "Contient l'amas de galaxies de la Vierge"
+      ]
+    },
+    "Vol": {
+      "origin": "K",
+      "area": 141
+    },
+    "Vul": {
+      "origin": "H",
+      "area": 268,
+      "facts": [
+        "Contient la nébuleuse de l'Haltère (M27)"
+      ]
+    }
+  }
+}

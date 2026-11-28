@@ -1,0 +1,142 @@
+# Fiches de connaissances (CC0) - générées depuis data-src/facts.json
+# clé|type|faits…
+body:Sun|Étoile naine jaune (G2 V)|Diamètre : 1 392 700 km (109 fois la Terre)|Contient 99,86 % de la masse du système solaire|Température de surface : 5 500 °C ; cœur : 15 millions °C|Âge : 4,6 milliards d'années|Sa lumière met 8 min 20 s à nous parvenir
+body:Moon|Satellite naturel de la Terre|Diamètre : 3 474 km (un quart de la Terre)|Distance moyenne : 384 400 km|Fait le tour de la Terre en 27,3 jours ; lunaison de 29,5 jours|Montre toujours la même face à la Terre|12 astronautes y ont marché entre 1969 et 1972 (programme Apollo)
+body:Mercury|Planète tellurique|Connue depuis l'Antiquité|Plus petite planète et la plus proche du Soleil (0,39 UA)|Diamètre : 4 879 km|Une année = 88 jours ; un jour solaire = 176 jours terrestres|Aucune lune ; températures de −173 °C à 427 °C
+body:Venus|Planète tellurique|Connue depuis l'Antiquité (« l'étoile du Berger »)|Objet le plus brillant du ciel après le Soleil et la Lune|Diamètre : 12 104 km, presque celui de la Terre|Tourne à l'envers, en 243 jours ; son année ne dure que 225 jours|Planète la plus chaude : 464 °C sous une atmosphère de CO₂
+body:Mars|Planète tellurique|Connue depuis l'Antiquité (« la planète rouge »)|Diamètre : 6 779 km (environ la moitié de la Terre)|Une année = 687 jours ; un jour = 24 h 37 min|2 lunes, Phobos et Deimos, découvertes par Asaph Hall en 1877|Abrite Olympus Mons, le plus grand volcan connu (≈ 22 km de haut)
+body:Jupiter|Planète géante gazeuse|Connue depuis l'Antiquité|Plus grande planète : diamètre de 139 820 km (11 fois la Terre)|Une année = 11,9 ans ; un jour = 9 h 56 min|Plus de 90 lunes ; les 4 plus grandes vues par Galilée en 1610|Sa Grande Tache rouge est une tempête plus grande que la Terre
+body:Saturn|Planète géante gazeuse|Connue depuis l'Antiquité|Anneaux aperçus par Galilée (1610), compris par Huygens (1655)|Diamètre : 116 460 km ; si peu dense qu'elle flotterait sur l'eau|Une année = 29,5 ans ; un jour = 10 h 33 min|Plus de 250 lunes, dont Titan, plus grande que Mercure
+body:Uranus|Planète géante de glaces|Découverte le 13 mars 1781 par William Herschel|Première planète découverte au télescope|Couchée sur le côté : son axe est incliné de 98°|Diamètre : 50 724 km ; une année = 84 ans|À peine visible à l'œil nu, sous un ciel très noir
+body:Neptune|Planète géante de glaces|Découverte le 23 septembre 1846 par Johann Galle|Sa position avait été prédite par le calcul par Urbain Le Verrier|Planète la plus lointaine : 30 UA du Soleil|Diamètre : 49 244 km ; une année = 165 ans|Vents les plus rapides du système solaire (≈ 2 000 km/h) ; invisible à l'œil nu
+hr:2491||Étoile la plus brillante du ciel nocturne|Accompagnée d'une naine blanche, Sirius B, découverte en 1862 par Alvan Clark
+hr:2326||Deuxième étoile la plus brillante du ciel|Utilisée par les sondes spatiales pour s'orienter|À environ 310 années-lumière
+hr:5340||Étoile la plus brillante de l'hémisphère nord céleste|Géante orange 25 fois plus grande que le Soleil
+hr:5459||Système stellaire le plus proche du Soleil (4,4 années-lumière)|Proxima du Centaure, sa petite compagne, est l'étoile la plus proche de nous
+hr:7001||Étoile de référence de la magnitude 0|Était l'étoile polaire il y a 14 000 ans et le redeviendra vers l'an 13 700
+hr:1708||En réalité deux paires d'étoiles : deux géantes jaunes et deux naines rouges
+hr:1713||Supergéante bleue, environ 100 000 fois plus lumineuse que le Soleil|À environ 860 années-lumière
+hr:2943||Une des étoiles les plus proches (11,5 années-lumière)|Accompagnée d'une naine blanche
+hr:2061||Supergéante rouge : placée au centre du système solaire, elle dépasserait l'orbite de Mars|À environ 550 années-lumière (distance encore incertaine)|Finira en supernova (d'ici quelques centaines de milliers d'années)|Sa baisse d'éclat en 2019-2020 a été appelée la « Grande Gradation »
+hr:7557||Tourne sur elle-même en 9 heures environ, ce qui l'aplatit nettement
+hr:1457||L'« œil » du Taureau, devant l'amas des Hyades (qui est plus lointain)|La sonde Pioneer 10 file dans sa direction
+hr:6134||Son nom signifie « rival de Mars » à cause de sa couleur|Supergéante rouge environ 700 fois plus grande que le Soleil|À environ 550 années-lumière
+hr:5056||Couple de deux étoiles bleues très proches, qui tournent l'une autour de l'autre en 4 jours|À environ 250 années-lumière
+hr:2990||Géante orange, entourée d'une planète découverte en 2006
+hr:8728||Entourée d'un vaste anneau de poussières
+hr:7924||Une des étoiles les plus lumineuses connues, très lointaine|Forme le Triangle d'été avec Véga et Altaïr|À environ 2 600 années-lumière
+hr:3982||Tourne si vite sur elle-même qu'elle est fortement aplatie
+hr:2891||Système de six étoiles, groupées en trois paires
+hr:424||Indique le nord à moins d'un degré près|À environ 430 années-lumière|Sa hauteur au-dessus de l'horizon est égale à votre latitude
+hr:936||Variable à éclipses : son éclat baisse nettement tous les 2,87 jours|Surnommée « l'étoile du Démon »
+hr:681||« La Merveilleuse » : passe de visible à invisible à l'œil nu en environ 11 mois|Première étoile variable reconnue (David Fabricius, 1596)
+hr:5054||Forme avec Alcor un couple visible à l'œil nu, ancien test de bonne vue|Première étoile double découverte au télescope (vers 1617)
+hr:5062||Compagne de Mizar, séparable à l'œil nu
+hr:7417||Superbe étoile double au télescope : une orange et une bleue
+hr:1165||Étoile la plus brillante de l'amas des Pléiades (M45), à environ 440 années-lumière|Les Pléiades sont visibles à l'œil nu : on y compte 6 à 7 étoiles
+hr:5291||Était l'étoile polaire à l'époque de la construction des pyramides d'Égypte
+hr:21||Avec Alpheratz, sert de repère pour l'équinoxe de printemps
+hr:4730||Pied de la Croix du Sud, qui indique la direction du pôle Sud céleste
+hr:8781||Un des quatre coins du « Grand carré de Pégase »
+hr:15||Coin du « Grand carré de Pégase », bien qu'elle appartienne à Andromède
+hr:7106||Variable à éclipses : deux étoiles si proches qu'elles échangent de la matière
+hr:1948||Étoile de la ceinture d'Orion, près de la nébuleuse de la Tête de Cheval
+hr:1903||Étoile centrale de la ceinture d'Orion, supergéante bleue
+hr:1852||Étoile de la ceinture d'Orion, presque exactement sur l'équateur céleste
+hr:6879||Étoile la plus brillante du Sagittaire, dans la « Théière »
+hr:472||Une des étoiles les plus aplaties connues, à cause de sa rotation rapide
+hr:5267||Avec Alpha du Centaure, pointe vers la Croix du Sud|À environ 390 années-lumière
+hr:3685||Visible seulement depuis l'hémisphère sud et les tropiques
+hr:6527||Le « dard » du Scorpion
+hr:4301||Avec Merak, indique la direction de l'étoile Polaire
+hr:4295||Avec Dubhe, indique la direction de l'étoile Polaire
+hr:4534||La « queue » du Lion
+hr:1790||À environ 250 années-lumière|Son nom signifie « la guerrière »
+con:And|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 722 degrés carrés (19e sur 88)|Contient la galaxie d'Andromède (M31), objet le plus lointain visible à l'œil nu (2,5 millions d'années-lumière)
+con:Ant|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 239 degrés carrés (62e sur 88)
+con:Aps|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 206 degrés carrés (67e sur 88)
+con:Aqr|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 980 degrés carrés (10e sur 88)
+con:Aql|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 652 degrés carrés (22e sur 88)|Altaïr fait partie du Triangle d'été
+con:Ara|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 237 degrés carrés (63e sur 88)
+con:Ari|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 441 degrés carrés (39e sur 88)
+con:Aur|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 657 degrés carrés (21e sur 88)
+con:Boo|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 907 degrés carrés (13e sur 88)|Pour trouver Arcturus, prolongez la courbe du manche de la Grande Ourse
+con:Cae|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 125 degrés carrés (81e sur 88)
+con:Cam|Constellation|Créée par Petrus Plancius (1613)|Superficie : 757 degrés carrés (18e sur 88)
+con:Cnc|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 506 degrés carrés (31e sur 88)|Contient l'amas de la Ruche (M44), visible à l'œil nu loin des villes
+con:CVn|Constellation|Créée par Johannes Hevelius (1687)|Superficie : 465 degrés carrés (38e sur 88)|Contient la galaxie du Tourbillon (M51)
+con:CMa|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 380 degrés carrés (43e sur 88)|Contient Sirius, l'étoile la plus brillante du ciel nocturne
+con:CMi|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 183 degrés carrés (71e sur 88)
+con:Cap|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 414 degrés carrés (40e sur 88)
+con:Car|Constellation|Issue du découpage du Navire Argo de Ptolémée par Lacaille (1756)|Superficie : 494 degrés carrés (34e sur 88)|Contient la nébuleuse de la Carène, une des plus grandes du ciel
+con:Cas|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 598 degrés carrés (25e sur 88)|Son « W » est à l'opposé de la Grande Ourse par rapport à l'étoile Polaire
+con:Cen|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1060 degrés carrés (9e sur 88)|Contient Omega Centauri, le plus grand amas globulaire de notre galaxie
+con:Cep|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 588 degrés carrés (27e sur 88)
+con:Cet|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1231 degrés carrés (4e sur 88)|Contient Mira, première étoile variable reconnue
+con:Cha|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 132 degrés carrés (78e sur 88)
+con:Cir|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 93 degrés carrés (85e sur 88)
+con:Col|Constellation|Créée par Petrus Plancius (1592)|Superficie : 270 degrés carrés (54e sur 88)
+con:Com|Constellation|Introduite par Caspar Vopel (1536), d'après une figure antique|Superficie : 386 degrés carrés (42e sur 88)|Contient l'amas de galaxies de la Chevelure, dans sa direction
+con:CrA|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 128 degrés carrés (80e sur 88)
+con:CrB|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 179 degrés carrés (72e sur 88)
+con:Crv|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 184 degrés carrés (70e sur 88)
+con:Crt|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 282 degrés carrés (53e sur 88)
+con:Cru|Constellation|Distinguée du Centaure par les navigateurs européens au XVIe siècle|Superficie : 68 degrés carrés (88e sur 88)|Plus petite des 88 constellations|Figure sur les drapeaux de l'Australie, de la Nouvelle-Zélande et du Brésil
+con:Cyg|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 804 degrés carrés (16e sur 88)|Ses étoiles principales forment la « Croix du Nord »|Deneb fait partie du Triangle d'été
+con:Del|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 189 degrés carrés (69e sur 88)
+con:Dor|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 179 degrés carrés (73e sur 88)|Contient l'essentiel du Grand Nuage de Magellan, galaxie voisine de la nôtre
+con:Dra|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1083 degrés carrés (8e sur 88)|Contient le pôle nord de l'écliptique
+con:Equ|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 72 degrés carrés (87e sur 88)|Deuxième plus petite constellation
+con:Eri|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1138 degrés carrés (6e sur 88)|Le fleuve céleste s'étend sur près de 60° de déclinaison
+con:For|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 398 degrés carrés (41e sur 88)|Le champ profond Hubble Ultra Deep Field a été photographié dans sa direction
+con:Gem|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 514 degrés carrés (30e sur 88)|Radiant des Géminides, essaim d'étoiles filantes de la mi-décembre
+con:Gru|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 366 degrés carrés (45e sur 88)
+con:Her|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1225 degrés carrés (5e sur 88)|Contient le grand amas globulaire M13
+con:Hor|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 249 degrés carrés (58e sur 88)
+con:Hya|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1303 degrés carrés (1e sur 88)|Plus grande des 88 constellations
+con:Hyi|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 243 degrés carrés (61e sur 88)
+con:Ind|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 294 degrés carrés (49e sur 88)
+con:Lac|Constellation|Créée par Johannes Hevelius (1687)|Superficie : 201 degrés carrés (68e sur 88)
+con:Leo|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 947 degrés carrés (12e sur 88)|Radiant des Léonides, étoiles filantes de la mi-novembre
+con:LMi|Constellation|Créée par Johannes Hevelius (1687)|Superficie : 232 degrés carrés (64e sur 88)
+con:Lep|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 290 degrés carrés (51e sur 88)
+con:Lib|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 538 degrés carrés (29e sur 88)|Seule constellation du zodiaque à représenter un objet
+con:Lup|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 334 degrés carrés (46e sur 88)
+con:Lyn|Constellation|Créée par Johannes Hevelius (1687)|Superficie : 545 degrés carrés (28e sur 88)|Nommée ainsi car il faudrait des « yeux de lynx » pour la voir
+con:Lyr|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 286 degrés carrés (52e sur 88)|Contient la nébuleuse de la Lyre (M57)|Radiant des Lyrides, étoiles filantes de fin avril
+con:Men|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 153 degrés carrés (75e sur 88)|Contient une partie du Grand Nuage de Magellan
+con:Mic|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 210 degrés carrés (66e sur 88)
+con:Mon|Constellation|Créée par Petrus Plancius (1613)|Superficie : 482 degrés carrés (35e sur 88)
+con:Mus|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 138 degrés carrés (77e sur 88)
+con:Nor|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 165 degrés carrés (74e sur 88)
+con:Oct|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 291 degrés carrés (50e sur 88)|Contient le pôle Sud céleste
+con:Oph|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 948 degrés carrés (11e sur 88)|Traversée par l'écliptique : le Soleil y passe de fin novembre à mi-décembre, sans faire partie du zodiaque traditionnel
+con:Ori|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 594 degrés carrés (26e sur 88)|Visible depuis presque toute la Terre|Sous la ceinture, la nébuleuse d'Orion (M42) est visible à l'œil nu
+con:Pav|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 378 degrés carrés (44e sur 88)
+con:Peg|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1121 degrés carrés (7e sur 88)|Son « Grand carré » est un repère de l'automne
+con:Per|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 615 degrés carrés (24e sur 88)|Radiant des Perséides, étoiles filantes de la mi-août|Contient Algol, « l'étoile du Démon »
+con:Phe|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 469 degrés carrés (37e sur 88)
+con:Pic|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 247 degrés carrés (59e sur 88)
+con:Psc|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 889 degrés carrés (14e sur 88)|Contient le point vernal : le Soleil y est à l'équinoxe de printemps
+con:PsA|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 245 degrés carrés (60e sur 88)
+con:Pup|Constellation|Issue du découpage du Navire Argo de Ptolémée par Lacaille (1756)|Superficie : 673 degrés carrés (20e sur 88)
+con:Pyx|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 221 degrés carrés (65e sur 88)
+con:Ret|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 114 degrés carrés (82e sur 88)
+con:Sge|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 80 degrés carrés (86e sur 88)
+con:Sgr|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 867 degrés carrés (15e sur 88)|Le centre de notre galaxie (et son trou noir) se trouve dans sa direction|Ses étoiles principales dessinent une « Théière »
+con:Sco|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 497 degrés carrés (33e sur 88)|Une des rares constellations qui ressemble vraiment à ce qu'elle représente
+con:Scl|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 475 degrés carrés (36e sur 88)|Contient le pôle sud galactique
+con:Sct|Constellation|Créée par Johannes Hevelius (1687)|Superficie : 109 degrés carrés (84e sur 88)|Contient l'amas du Canard sauvage (M11)
+con:Ser|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 637 degrés carrés (23e sur 88)|Seule constellation coupée en deux parties, de part et d'autre d'Ophiuchus
+con:Sex|Constellation|Créée par Johannes Hevelius (1687)|Superficie : 314 degrés carrés (47e sur 88)
+con:Tau|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 797 degrés carrés (17e sur 88)|Contient les amas des Pléiades (M45) et des Hyades|Contient la nébuleuse du Crabe (M1), reste de la supernova de 1054
+con:Tel|Constellation|Créée par Nicolas-Louis de Lacaille (1756)|Superficie : 252 degrés carrés (57e sur 88)
+con:Tri|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 132 degrés carrés (79e sur 88)|Contient la galaxie du Triangle (M33)
+con:TrA|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 110 degrés carrés (83e sur 88)
+con:Tuc|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 295 degrés carrés (48e sur 88)|Contient le Petit Nuage de Magellan et l'amas globulaire 47 Toucan
+con:UMa|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1280 degrés carrés (3e sur 88)|Ses sept étoiles les plus brillantes forment la « Casserole » (Grand Chariot)|Prolongez le bord de la casserole (Merak → Dubhe) de 5 fois pour trouver la Polaire
+con:UMi|Constellation|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 256 degrés carrés (56e sur 88)|Contient l'étoile Polaire, au bout de la queue
+con:Vel|Constellation|Issue du découpage du Navire Argo de Ptolémée par Lacaille (1756)|Superficie : 500 degrés carrés (32e sur 88)
+con:Vir|Constellation du zodiaque|Une des 48 constellations de Ptolémée (IIe siècle)|Superficie : 1294 degrés carrés (2e sur 88)|Deuxième plus grande constellation|Contient l'amas de galaxies de la Vierge
+con:Vol|Constellation|Créée par Keyser et de Houtman (1597), publiée par Bayer (1603)|Superficie : 141 degrés carrés (76e sur 88)
+con:Vul|Constellation|Créée par Johannes Hevelius (1687)|Superficie : 268 degrés carrés (55e sur 88)|Contient la nébuleuse de l'Haltère (M27)

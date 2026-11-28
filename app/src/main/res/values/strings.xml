@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Firmament</string>
+    <string name="search">Chercher</string>
+    <string name="calibrate">Recaler</string>
+    <string name="lines">Figures</string>
+    <string name="camera">Caméra</string>
+    <string name="night">Nuit</string>
+    <string name="guide_me">Me guider</string>
+    <string name="stop_guide">Arrêter le guidage</string>
+</resources>

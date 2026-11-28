@@ -1,0 +1,3 @@
+astronomy-engine>=2.1
+pytest>=8
+pillow>=10
