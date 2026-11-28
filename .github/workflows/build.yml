@@ -10,8 +10,8 @@ jobs:
     name: Cœur C + tests Python
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r python/requirements.txt
@@ -23,7 +23,7 @@ jobs:
         run: pytest python/tests -q
       - name: Aperçus d'écran
         run: python tools/preview.py --out preview
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: apercus
           path: preview/
@@ -32,17 +32,22 @@ jobs:
     name: Application Android
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
+      # Gradle n'installe pas le NDK tout seul : versions fixées dans app/build.gradle.kts
+      - name: NDK et CMake Android
+        run: >-
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install
+          "ndk;28.2.13676358" "cmake;3.31.6" > /dev/null
       - name: Pont JNI compilé pour l'ordinateur (test JVM)
         run: cmake -S app/src/main/cpp -B build/host-jni -DCMAKE_BUILD_TYPE=Release && cmake --build build/host-jni
       - name: Tests et APK
-        run: ./gradlew testDebugUnitTest assembleDebug assembleRelease --console=plain
-      - uses: actions/upload-artifact@v4
+        run: chmod +x gradlew && ./gradlew testDebugUnitTest assembleDebug assembleRelease --console=plain
+      - uses: actions/upload-artifact@v7
         with:
           name: firmament-apk
           path: |
