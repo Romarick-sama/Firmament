@@ -12,11 +12,12 @@ fm_engine *fm_create(void)
 {
     fm_engine *e = calloc(1, sizeof *e);
     if (!e) return NULL;
-    pthread_mutex_init(&e->mu, NULL);
+    fm_mutex_init(&e->mu);
     fm_catalog_init_bodies(&e->cat);
     e->lat = 48.8566; e->lon = 2.3522; e->alt_m = 35; e->loc_default = 1;
     e->rot[0] = e->rot[4] = e->rot[8] = 1;
     e->guide_rise_ms = -1;
+    e->outline_con = -1;
     e->labels_cap = 4096;
     e->labels = calloc(1, e->labels_cap);
     return e;
@@ -26,50 +27,45 @@ void fm_destroy(fm_engine *e)
 {
     if (!e) return;
     fm_catalog_free(&e->cat);
-    for (int i = 0; i < 2; i++) { free(e->snaps[i].star_vec); free(e->snaps[i].con_vec); }
+    for (int i = 0; i < 2; i++) { free(e->snaps[i].star_vec); free(e->snaps[i].con_vec); free(e->snaps[i].dso_vec); }
     free(e->labels);
-    pthread_mutex_destroy(&e->mu);
+    fm_mutex_destroy(&e->mu);
     free(e);
 }
 
 void fm_set_location(fm_engine *e, double lat, double lon, double alt_m, int is_default)
 {
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     e->lat = lat; e->lon = lon; e->alt_m = alt_m; e->loc_default = is_default;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
 }
 
 void fm_set_declination(fm_engine *e, double deg)
 {
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     e->decl = deg;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
 }
 
 void fm_set_azimuth_offset(fm_engine *e, double deg)
 {
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     e->offset = fm_wrap180(deg);
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
 }
 
 double fm_get_azimuth_offset(fm_engine *e)
 {
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     double v = e->offset;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
     return v;
 }
 
 /* ---- Calcul des positions ------------------------------------------------------------- */
 
-typedef struct {
-    double r[3][3];     /* J2000 → horizontal (x = Nord, y = Ouest, z = Zénith) */
-    double ct, st;      /* rotation nord vrai → repère capteur */
-} conv;
-
 /* Vecteur J2000 → repère capteur, avec réfraction atmosphérique. */
-static void eqj_to_sensor(const conv *k, double x, double y, double z, float *out)
+void fm_eqj_to_sensor(const fm_conv *k, double x, double y, double z, float *out)
 {
     double hn = k->r[0][0] * x + k->r[1][0] * y + k->r[2][0] * z;
     double hw = k->r[0][1] * x + k->r[1][1] * y + k->r[2][1] * z;
@@ -91,28 +87,32 @@ static void eqj_to_sensor(const conv *k, double x, double y, double z, float *ou
 void fm_update(fm_engine *e, double unix_ms)
 {
     fm_catalog *c = &e->cat;
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     fm_snapshot *s = &e->snaps[1 - e->front];
     s->lat = e->lat; s->lon = e->lon; s->alt_m = e->alt_m; s->loc_default = e->loc_default;
     s->decl = e->decl;
     s->theta = e->decl + e->offset;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
 
     s->unix_ms = unix_ms;
     s->time = fm_time(unix_ms);
     s->observer = Astronomy_MakeObserver(s->lat, s->lon, s->alt_m);
 
-    conv k;
+    fm_conv k;
     astro_rotation_t rot = Astronomy_Rotation_EQJ_HOR(&s->time, s->observer);
     memcpy(k.r, rot.rot, sizeof k.r);
     k.ct = cos(s->theta * DEG);
     k.st = sin(s->theta * DEG);
 
     for (int i = 0; i < c->n; i++)
-        eqj_to_sensor(&k, c->eqj[3 * i], c->eqj[3 * i + 1], c->eqj[3 * i + 2], &s->star_vec[3 * i]);
+        fm_eqj_to_sensor(&k, c->eqj[3 * i], c->eqj[3 * i + 1], c->eqj[3 * i + 2], &s->star_vec[3 * i]);
     for (int i = 0; i < c->ncon; i++) {
         const double *v = c->con_list[i].center;
-        eqj_to_sensor(&k, v[0], v[1], v[2], &s->con_vec[3 * i]);
+        fm_eqj_to_sensor(&k, v[0], v[1], v[2], &s->con_vec[3 * i]);
+    }
+    for (int i = 0; i < c->ndso; i++) {
+        const double *v = c->dso[i].eqj;
+        fm_eqj_to_sensor(&k, v[0], v[1], v[2], &s->dso_vec[3 * i]);
     }
 
     for (int b = 0; b < FM_NBODIES; b++) {
@@ -130,13 +130,14 @@ void fm_update(fm_engine *e, double unix_ms)
         double km = eq.dist * KM_PER_AU;
         o->radius_deg = b == 0 ? atan(695700.0 / km) * RAD : b == 1 ? atan(1737.4 / km) * RAD : 0;
     }
+    s->conv = k;
     astro_angle_result_t ph = Astronomy_MoonPhase(s->time);
     s->moon_phase_deg = ph.angle;
     s->valid = 1;
 
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     e->front = 1 - e->front;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
 }
 
 /* ---- Objets ------------------------------------------------------------------------- */
@@ -158,6 +159,7 @@ int fm_target_vec(fm_engine *e, const fm_snapshot *s, fm_id id, float out[3])
     const float *v = NULL;
     if (k == FM_KIND_STAR && i < e->cat.n) v = &s->star_vec[3 * i];
     else if (k == FM_KIND_CONSTELLATION && i < e->cat.ncon) v = &s->con_vec[3 * i];
+    else if (k == FM_KIND_DSO && i < e->cat.ndso && s->dso_vec) v = &s->dso_vec[3 * i];
     else if (body_slot(id) >= 0) v = s->body[body_slot(id)].vec;
     if (!v) return 0;
     out[0] = v[0]; out[1] = v[1]; out[2] = v[2];
@@ -178,15 +180,15 @@ static int altaz_locked(fm_engine *e, fm_id id, double *az, double *alt)
 
 int fm_altaz(fm_engine *e, fm_id id, double *az, double *alt)
 {
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     int ok = altaz_locked(e, id, az, alt);
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
     return ok;
 }
 
 void fm_set_target(fm_engine *e, fm_id id)
 {
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     if (id != e->target) {
         e->target = id;
         e->target_visible = 0;
@@ -194,7 +196,7 @@ void fm_set_target(fm_engine *e, fm_id id)
         e->guide_rise_ms = -1;
         e->guide_rise_for = 0;
     }
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
 }
 
 fm_id fm_get_target(fm_engine *e) { return e->target; }
@@ -222,10 +224,10 @@ void fm_orient_matrix(fm_engine *e, const float raw[9], int display_rotation)
 {
     float m[9];
     remap(raw, display_rotation, m);
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     memcpy(e->rot, m, sizeof m);
     e->has_rot = 1;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
 }
 
 /*
@@ -267,9 +269,9 @@ static void cross(const float a[3], const float b[3], float o[3])
 
 void fm_orient_aim(fm_engine *e, double az_true, double alt, double roll)
 {
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     double theta = fm_front(e)->valid ? fm_front(e)->theta : e->decl + e->offset;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
     float v[3], up[3], back[3], right[3];
     fm_enu(az_true - theta, alt, v);
     up[0] = -v[2] * v[0]; up[1] = -v[2] * v[1]; up[2] = 1 - v[2] * v[2];
@@ -291,7 +293,7 @@ int fm_calibrate(fm_engine *e, char *msg, int size)
 {
     fm_buf b = {msg, size, 0};
     if (size > 0) msg[0] = 0;
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     fm_snapshot *s = fm_front(e);
     fm_catalog *c = &e->cat;
     float view[3] = {-e->rot[2], -e->rot[5], -e->rot[8]};
@@ -305,7 +307,7 @@ int fm_calibrate(fm_engine *e, char *msg, int size)
         fm_id id;
         if (t == 0) {
             id = e->target;
-            if (!id || FM_ID_KIND(id) == FM_KIND_CONSTELLATION) continue;
+            if (!id || FM_ID_KIND(id) == FM_KIND_CONSTELLATION || FM_ID_KIND(id) == FM_KIND_DSO) continue;
         } else if (t <= FM_NBODIES) {
             int bi = t - 1;
             if (s->body[bi].mag > 3.0) continue;
@@ -322,13 +324,13 @@ int fm_calibrate(fm_engine *e, char *msg, int size)
         if (ang < best_ang) { best_ang = ang; best = id; memcpy(best_v, v, sizeof v); }
     }
     if (!best) {
-        pthread_mutex_unlock(&e->mu);
+        fm_mutex_unlock(&e->mu);
         fm_bprintf(&b, "Placez le Soleil, la Lune, une planète ou une étoile brillante au centre du viseur, puis touchez Recaler.");
         return 0;
     }
     double delta = fm_wrap180(fm_azimuth(best_v[0], best_v[1]) - fm_azimuth(view[0], view[1]));
     e->offset = fm_wrap180(e->offset + delta);
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
     fm_bprintf(&b, "Recalé sur %s (correction ", fm_name(e, best));
     fm_bnum(&b, delta, 1);
     fm_bprintf(&b, "°). Appui long pour annuler.");

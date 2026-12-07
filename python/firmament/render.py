@@ -10,9 +10,11 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-from . import (OP_ARROW, OP_BACKGROUND, OP_END, OP_GROUND, OP_HORIZON, OP_LINES, OP_MOON, OP_PLANET,
-               OP_RETICLE, OP_STARS, OP_SUN, OP_TARGET, OP_TEXT, TEXT_CARDINAL, TEXT_CARDINAL_MINOR,
-               TEXT_CONSTELLATION, TEXT_GUIDE, Frame)
+from . import (DSO_GALAXY, DSO_GLOBULAR, DSO_NEBULA, DSO_OPEN, OP_ARROW, OP_BACKGROUND, OP_DSO, OP_END,
+               OP_GROUND, OP_HORIZON, OP_LINES, OP_MOON, OP_OUTLINE, OP_PLANET, OP_RETICLE, OP_STARS, OP_SUN, OP_TARGET,
+               OP_TEXT, TEXT_CARDINAL, TEXT_CARDINAL_MINOR, TEXT_CONSTELLATION, TEXT_DSO, TEXT_GUIDE, Frame)
+
+DSO_RGB = (190, 170, 255)
 
 _FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -87,6 +89,8 @@ def render(frame: Frame, width: int, height: int, density: float = 2.75, camera_
             f, col, anchor = fonts["card2"], (170, 240, 170, 255), "ms"
         elif style == TEXT_GUIDE:
             f, col, anchor = fonts["guide"], (255, 200, 80, 255), "ms"
+        elif style == TEXT_DSO:
+            f, col, anchor = fonts["con"], DSO_RGB + (200,), "ls"
         else:
             f, col, anchor = fonts["label"], (255, 255, 255, 255), "ls"
         d.text((x, y), text, font=f, fill=col, anchor=anchor, stroke_width=2, stroke_fill=(0, 0, 0, 160))
@@ -113,6 +117,31 @@ def render(frame: Frame, width: int, height: int, density: float = 2.75, camera_
             for _ in range(int(take(1)[0])):
                 x, y, r, rgb, a = take(5)
                 circle(x, y, r, fill=_rgb(rgb, a))
+        elif op == OP_OUTLINE:
+            alpha, n = take(2)
+            for _ in range(int(n)):
+                x0, y0, x1, y1 = take(4)
+                d.line((x0, y0, x1, y1), fill=(176, 190, 214, int(alpha)), width=max(1, int(2.2 * sp)))
+                circle(x1, y1, 1.1 * sp, fill=(176, 190, 214, int(alpha)))     # jonctions arrondies
+        elif op == OP_DSO:
+            for _ in range(int(take(1)[0])):
+                x, y, r, shape, a = take(5)
+                col, w = DSO_RGB + (int(a),), max(1, int(1.2 * sp))
+                if shape == DSO_GALAXY:
+                    d.ellipse((x - r, y - r * 0.5, x + r, y + r * 0.5), outline=col, width=w)
+                elif shape == DSO_GLOBULAR:
+                    circle(x, y, r, outline=col, width_=w)
+                    d.line((x - r, y, x + r, y), fill=col, width=w)
+                    d.line((x, y - r, x, y + r), fill=col, width=w)
+                elif shape == DSO_OPEN:
+                    for k in range(8):
+                        d.arc((x - r, y - r, x + r, y + r), k * 45, k * 45 + 25, fill=col, width=w)
+                elif shape == DSO_NEBULA:
+                    d.rounded_rectangle((x - r, y - r, x + r, y + r), radius=r * 0.4, outline=col, width=w)
+                else:
+                    circle(x, y, r * 0.6, outline=col, width_=w)
+                    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        d.line((x + dx * r * 0.6, y + dy * r * 0.6, x + dx * r, y + dy * r), fill=col, width=w)
         elif op == OP_TEXT:
             style, x, y, idx = take(4)
             label(int(style), x, y, frame.labels[int(idx)])

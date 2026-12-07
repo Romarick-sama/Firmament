@@ -151,6 +151,36 @@ static void constellations(frame *F, const fm_snapshot *s, float cos_limit)
     }
 }
 
+/* Ciel profond : symbole à la taille apparente de l'objet (au moins 5 dp) et son numéro. */
+static void deep_sky(frame *F, const fm_snapshot *s, float cos_limit)
+{
+    fm_catalog *c = &F->e->cat;
+    if (!c->ndso || !s->dso_vec) return;
+    int head = F->n;
+    put(F, FM_OP_DSO); put(F, 0);
+    int count = 0;
+    int li[128], nl = 0;
+    float lx[128], ly[128];
+    float rmax = 0.5f * fmaxf(F->w, F->h);
+    for (int i = 0; i < c->ndso; i++) {
+        const float *v = &s->dso_vec[3 * i];
+        if (v[0] * F->view[0] + v[1] * F->view[1] + v[2] * F->view[2] < cos_limit) continue;
+        float x, y;
+        if (!project(F, v, &x, &y, 0.01f) || !on_screen(F, x, y, 20 * F->dp)) continue;
+        float r = c->dso[i].size / 120.0f * (float)DEG * F->f;
+        r = fminf(fmaxf(r, 5 * F->dp), rmax);
+        put(F, x); put(F, y); put(F, r); put(F, (float)c->dso[i].shape); put(F, v[2] < 0 ? 70.f : 170.f);
+        count++;
+        float tx = x + r * 0.7f + 3 * F->dp, ty = y - r * 0.7f;
+        int clash = 0;      /* numéro déjà écrit tout près (M31/M32/M110, M42/M43) */
+        for (int k = 0; k < nl && !clash; k++) clash = hypotf(lx[k] - tx, ly[k] - ty) < 16 * F->dp;
+        if (!clash && nl < 128) { li[nl] = i; lx[nl] = tx; ly[nl] = ty; nl++; }
+    }
+    if (count == 0) F->n = head;
+    else if (head + 1 < F->cap) F->ops[head + 1] = (float)count;
+    for (int k = 0; k < nl; k++) text(F, FM_TEXT_DSO, lx[k], ly[k], c->dso[li[k]].label);
+}
+
 static void stars(frame *F, const fm_snapshot *s, float cos_limit, int camera)
 {
     fm_catalog *c = &F->e->cat;
@@ -324,6 +354,61 @@ static void guide(frame *F, const fm_snapshot *s, const fm_view *view)
 }
 
 /*
+ * Constellation visée : celle de l'étoile brillante la plus proche de l'axe (≤ 15°), faute
+ * de frontières officielles. -1 si aucune.
+ */
+static int aimed_constellation(frame *F, const fm_snapshot *s)
+{
+    fm_catalog *c = &F->e->cat;
+    /* L'étoile de figure la plus proche (même faible : Table, Octant…), à moins de 15°. */
+    float best_dot = cosf(15 * (float)DEG);
+    int best = -1;
+    for (int k = 0; k < c->ncon; k++) {
+        const fm_constellation *con = &c->con_list[k];
+        for (int j = 0; j < con->nstars; j++) {
+            const float *v = &s->star_vec[3 * con->stars[j]];
+            float dot = v[0] * F->view[0] + v[1] * F->view[1] + v[2] * F->view[2];
+            if (dot > best_dot) { best_dot = dot; best = k; }
+        }
+    }
+    return best;
+}
+
+/*
+ * Contour dessiné de la constellation visée, en fondu d'apparition (0,5 s) quand on change
+ * de constellation. Sans horloge (now_ms ≤ 0 : tests, aperçus), pas de fondu.
+ */
+static void outline(frame *F, const fm_snapshot *s, double now_ms)
+{
+    fm_engine *e = F->e;
+    int ci = aimed_constellation(F, s);
+    if (ci < 0 || !e->cat.con_list[ci].nopath) { e->outline_con = -1; return; }
+    if (ci != e->outline_con) { e->outline_con = ci; e->outline_t0 = now_ms; }
+    float t = now_ms > 0 ? (float)((now_ms - e->outline_t0) / 500.0) : 1;
+    if (t < 1) e->flags |= FM_FLAG_ANIMATING;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const fm_constellation *k = &e->cat.con_list[ci];
+    float alpha = 200 * t * (s->con_vec[3 * ci + 2] < 0 ? 0.45f : 1.f);   /* atténué sous l'horizon */
+    int head = F->n;
+    put(F, FM_OP_OUTLINE); put(F, alpha); put(F, 0);
+    int count = 0, m = 0;
+    for (int p = 0; p < k->nopath; p++) {
+        float px = 0, py = 0;
+        int prev = 0;
+        for (int j = 0; j < k->opath_len[p]; j++, m++) {
+            const float *u = &k->opts[3 * m];
+            float v[3], x, y;
+            fm_eqj_to_sensor(&s->conv, u[0], u[1], u[2], v);
+            int ok = project(F, v, &x, &y, 0.05f);
+            if (ok && prev) { put(F, px); put(F, py); put(F, x); put(F, y); count++; }
+            prev = ok; px = x; py = y;
+        }
+    }
+    if (count == 0) F->n = head;
+    else if (head + 2 < F->cap) F->ops[head + 2] = (float)count;
+}
+
+/*
  * Objet dans le viseur : astre le plus proche du centre de l'écran (rayon 36 dp), en
  * favorisant le Soleil, la Lune, les planètes et les étoiles brillantes. À défaut, la
  * constellation de l'étoile brillante la plus proche de la direction visée.
@@ -351,20 +436,17 @@ static void center_object(frame *F, const fm_snapshot *s)
         float d = hypotf(x - F->cx, y - F->cy) - (5.0f - c->mag[i]) * 2 * F->dp;
         if (d < best_d) { best_d = d; best = FM_ID(FM_KIND_STAR, i); }
     }
+    for (int i = 0; s->dso_vec && i < c->ndso; i++) {
+        const float *v = &s->dso_vec[3 * i];
+        if (v[0] * F->view[0] + v[1] * F->view[1] + v[2] * F->view[2] < cos_near) continue;
+        if (!project(F, v, &x, &y, 0.01f)) continue;
+        float d = hypotf(x - F->cx, y - F->cy) - 6 * F->dp;
+        if (d < best_d) { best_d = d; best = FM_ID(FM_KIND_DSO, i); }
+    }
     e->center_area = 0;
     if (!best) {
-        /* constellation de l'étoile brillante la plus proche (≤ 15°) */
-        float best_dot = cosf(15 * (float)DEG);
-        int star = -1;
-        for (int i = 0; i < c->n; i++) {
-            if (c->mag[i] > 4.5f) continue;
-            const float *v = &s->star_vec[3 * i];
-            float dot = v[0] * F->view[0] + v[1] * F->view[1] + v[2] * F->view[2];
-            if (dot > best_dot) { best_dot = dot; star = i; }
-        }
-        if (star >= 0)
-            for (int k = 0; k < c->ncon; k++)
-                if (strcmp(c->con_list[k].abbr, c->con[star]) == 0) { best = FM_ID(FM_KIND_CONSTELLATION, k); e->center_area = 1; }
+        int k = aimed_constellation(F, s);
+        if (k >= 0) { best = FM_ID(FM_KIND_CONSTELLATION, k); e->center_area = 1; }
     }
     e->center_id = best;
 }
@@ -398,7 +480,7 @@ int fm_frame(fm_engine *e, const fm_view *view, float *ops, int capacity)
     F.dp = view->density > 0 ? view->density : 1;
     F.f = focal_px(view);
 
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     memcpy(F.r, e->rot, sizeof F.r);
     F.view[0] = -F.r[2]; F.view[1] = -F.r[5]; F.view[2] = -F.r[8];
     e->labels_len = 0;
@@ -417,7 +499,8 @@ int fm_frame(fm_engine *e, const fm_view *view, float *ops, int capacity)
     if (s->valid) {
         float half_diag = atan2f(hypotf(F.w, F.h) / 2, F.f);
         float cos_limit = cosf(half_diag + 0.05f);
-        if (view->show_lines) constellations(&F, s, cos_limit);
+        if (view->show_lines) { outline(&F, s, view->time_ms); constellations(&F, s, cos_limit); }
+        deep_sky(&F, s, cos_limit);
         stars(&F, s, cos_limit, view->camera_active);
         cardinals(&F, s);
         bodies(&F, s);
@@ -429,7 +512,7 @@ int fm_frame(fm_engine *e, const fm_view *view, float *ops, int capacity)
     put(&F, FM_OP_RETICLE); put(&F, F.cx); put(&F, F.cy); put(&F, 14 * F.dp);
     put(&F, (e->center_id && !e->center_area) ? 1.f : 0.f);
     put(&F, FM_OP_END);
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
     return F.n;
 }
 
@@ -449,7 +532,7 @@ double fm_view_altitude(fm_engine *e) { return e->view_alt; }
 
 fm_id fm_pick(fm_engine *e, float x, float y)
 {
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     fm_snapshot *s = fm_front(e);
     frame F = {0};
     memcpy(F.r, e->rot, sizeof F.r);
@@ -457,7 +540,7 @@ fm_id fm_pick(fm_engine *e, float x, float y)
     F.dp = 1;
     F.view[0] = -F.r[2]; F.view[1] = -F.r[5]; F.view[2] = -F.r[8];
     fm_id best = 0;
-    if (!s->valid || F.f <= 0) { pthread_mutex_unlock(&e->mu); return 0; }
+    if (!s->valid || F.f <= 0) { fm_mutex_unlock(&e->mu); return 0; }
     float dp = e->last_dp > 0 ? e->last_dp : 1;
     float best_d = 44 * dp, px, py;     /* rayon de sélection : 44 dp */
 
@@ -478,12 +561,17 @@ fm_id fm_pick(fm_engine *e, float x, float y)
         if (v[0] * F.view[0] + v[1] * F.view[1] + v[2] * F.view[2] < 0.3f) continue;
         CONSIDER(FM_ID(FM_KIND_STAR, i), v, (4.5f - c->mag[i]) * 2 * dp);
     }
+    for (int i = 0; s->dso_vec && i < c->ndso; i++) {
+        const float *v = &s->dso_vec[3 * i];
+        if (v[0] * F.view[0] + v[1] * F.view[1] + v[2] * F.view[2] < 0.3f) continue;
+        CONSIDER(FM_ID(FM_KIND_DSO, i), v, 8 * dp);
+    }
     if (!best) {
         /* Toucher dans une figure : constellation dont le centre est le plus proche. */
         best_d = 140 * dp;
         for (int ci = 0; ci < c->ncon; ci++) CONSIDER(FM_ID(FM_KIND_CONSTELLATION, ci), &s->con_vec[3 * ci], 0);
     }
 #undef CONSIDER
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
     return best;
 }

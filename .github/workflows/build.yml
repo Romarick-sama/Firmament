@@ -45,7 +45,19 @@ jobs:
           "ndk;28.2.13676358" "cmake;3.31.6" > /dev/null
       - name: Pont JNI compilé pour l'ordinateur (test JVM)
         run: cmake -S app/src/main/cpp -B build/host-jni -DCMAKE_BUILD_TYPE=Release && cmake --build build/host-jni
+      # Secret absent (fork, pull request externe) : l'APK release garde la clé de debug.
+      - name: Clé de signature release
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FIRMAMENT_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "FIRMAMENT_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          fi
       - name: Tests et APK
+        env:
+          FIRMAMENT_KEYSTORE_PASSWORD: ${{ secrets.FIRMAMENT_KEYSTORE_PASSWORD }}
+          FIRMAMENT_KEY_ALIAS: ${{ secrets.FIRMAMENT_KEY_ALIAS }}
         run: chmod +x gradlew && ./gradlew testDebugUnitTest assembleDebug assembleRelease --console=plain
       - uses: actions/upload-artifact@v7
         with:

@@ -44,7 +44,10 @@ class SkyView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         textPaint(18f, Color.rgb(170, 240, 170), Paint.Align.CENTER).apply { isFakeBoldText = true },
         textPaint(13f, Color.rgb(170, 240, 170), Paint.Align.CENTER).apply { isFakeBoldText = true },
         textPaint(14f, Color.rgb(255, 200, 80), Paint.Align.CENTER).apply { isFakeBoldText = true },
+        textPaint(11f, Color.argb(200, 190, 170, 255), Paint.Align.LEFT),
     )
+    private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
+    private val dashed = android.graphics.DashPathEffect(floatArrayOf(3f * dp, 3f * dp), 0f)
 
     private fun textPaint(size: Float, color: Int, align: Paint.Align) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, resources.displayMetrics); this.color = color; textAlign = align
@@ -147,7 +150,7 @@ class SkyView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
                     }
                 }
                 Native.OP_TEXT -> {
-                    val style = o[i].toInt().coerceIn(0, 4)
+                    val style = o[i].toInt().coerceIn(0, textPaints.size - 1)
                     var s = labels.getOrElse(o[i + 3].toInt()) { "" }
                     if (style == Native.TEXT_CONSTELLATION) s = s.uppercase()
                     canvas.drawText(s, o[i + 1], o[i + 2], textPaints[style])
@@ -212,6 +215,43 @@ class SkyView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
                     canvas.drawLine(x, y - 1.57f * r, x, y - 0.57f * r, stroke)
                     canvas.drawLine(x, y + 0.57f * r, x, y + 1.57f * r, stroke)
                     i += 4
+                }
+                Native.OP_OUTLINE -> {
+                    val count = o[i + 1].toInt()
+                    outline.color = Color.argb(o[i].toInt(), 176, 190, 214)
+                    outline.strokeWidth = 2.2f * dp
+                    canvas.drawLines(o, i + 2, count * 4, outline)
+                    i += 2 + 4 * count
+                }
+                Native.OP_DSO -> {
+                    val count = o[i++].toInt()
+                    stroke.strokeWidth = 1.2f * dp
+                    repeat(count) {
+                        val x = o[i]; val y = o[i + 1]; val r = o[i + 2]
+                        stroke.color = Color.argb(o[i + 4].toInt(), 190, 170, 255)
+                        when (o[i + 3].toInt()) {
+                            Native.DSO_GALAXY -> canvas.drawOval(x - r, y - 0.5f * r, x + r, y + 0.5f * r, stroke)
+                            Native.DSO_GLOBULAR -> {
+                                canvas.drawCircle(x, y, r, stroke)
+                                canvas.drawLine(x - r, y, x + r, y, stroke)
+                                canvas.drawLine(x, y - r, x, y + r, stroke)
+                            }
+                            Native.DSO_OPEN -> {
+                                stroke.pathEffect = dashed
+                                canvas.drawCircle(x, y, r, stroke)
+                                stroke.pathEffect = null
+                            }
+                            Native.DSO_NEBULA -> canvas.drawRoundRect(x - r, y - r, x + r, y + r, 0.4f * r, 0.4f * r, stroke)
+                            else -> {   // nébuleuse planétaire
+                                canvas.drawCircle(x, y, 0.6f * r, stroke)
+                                canvas.drawLine(x - r, y, x - 0.6f * r, y, stroke)
+                                canvas.drawLine(x + 0.6f * r, y, x + r, y, stroke)
+                                canvas.drawLine(x, y - r, x, y - 0.6f * r, stroke)
+                                canvas.drawLine(x, y + 0.6f * r, x, y + r, stroke)
+                            }
+                        }
+                        i += 5
+                    }
                 }
                 else -> return   // commande inconnue : on s'arrête proprement
             }

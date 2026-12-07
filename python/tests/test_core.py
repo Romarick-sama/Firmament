@@ -16,8 +16,13 @@ import pytest
 from firmament import (OP_ARROW, OP_END, OP_GROUND, OP_LINES, OP_MOON, OP_PLANET, OP_STARS, OP_TARGET,
                        OP_TEXT, Engine, to_ms)
 
-os.environ["TZ"] = "Europe/Paris"
-time.tzset()
+if hasattr(time, "tzset"):
+    os.environ["TZ"] = "Europe/Paris"
+    time.tzset()
+else:
+    # shortcut: le CRT Windows ne connaît pas les noms IANA ; CET sans heure d'été suffit,
+    # les heures locales testées sont toutes en hiver.
+    os.environ["TZ"] = "CET-1"
 
 PARIS = (48.8566, 2.3522, 35.0)
 W, H, DP = 1080, 2340, 2.75
@@ -52,7 +57,7 @@ def ops_of(frame, op):
     sizes = {1: lambda o, i: 1, 2: lambda o, i: 3 + 2 * int(o[i + 2]), 3: lambda o, i: 4,
              4: lambda o, i: 2 + 4 * int(o[i + 1]), 5: lambda o, i: 1 + 5 * int(o[i]), 6: lambda o, i: 4,
              7: lambda o, i: 3, 8: lambda o, i: 4 + 2 * int(o[i + 3]), 9: lambda o, i: 6, 10: lambda o, i: 3,
-             11: lambda o, i: 11, 12: lambda o, i: 4}
+             11: lambda o, i: 11, 12: lambda o, i: 4, 13: lambda o, i: 1 + 5 * int(o[i]), 14: lambda o, i: 2 + 4 * int(o[i + 1])}
     o, i, out = frame.ops, 0, []
     while i < len(o) and int(o[i]) != OP_END:
         code = int(o[i])
@@ -68,6 +73,7 @@ def ops_of(frame, op):
 def test_catalog(eng):
     assert eng.star_count == 9096
     assert eng.constellation_count == 88
+    assert eng.dso_count == 110
 
 
 @pytest.mark.parametrize("query,expected", [
@@ -75,15 +81,19 @@ def test_catalog(eng):
     ("betelgeuse", "Bételgeuse"), ("BÉTELGEUSE", "Bételgeuse"), ("etoile polaire", "Polaris"),
     ("ursa major", "Grande Ourse"), ("UMa", "Grande Ourse"), ("lune", "Lune"), ("α CMa", "Sirius"), ("alpha cma", "Sirius"), ("α¹ Cen", "Rigil Kentaurus"),
     ("l'épi", "Spica"),
+    ("M31", "Galaxie d'Andromède"), ("m 31", "Galaxie d'Andromède"), ("NGC 224", "Galaxie d'Andromède"),
+    ("m1", "Nébuleuse du Crabe"), ("M13", "Grand amas d'Hercule"), ("pleiades", "Pléiades"),
+    ("orion nebula", "Grande nébuleuse d'Orion"), ("praesepe", "Amas de la Crèche"), ("M2", "M2"),
 ])
 def test_search(eng, query, expected):
     assert eng.name(eng.search(query)[0]) == expected
 
 
 def test_search_empty_lists_everything(eng):
-    names = [eng.name(i) for i in eng.search("", 400)]
+    names = [eng.name(i) for i in eng.search("", 500)]
     assert names[:2] == ["Soleil", "Lune"] and "Saturne" in names and "Sirius" in names
-    assert len(names) == 9 + 88 + 216
+    assert "Pléiades" in names and "M110" in names         # sans nom propre, M110 s'appelle « M110 »
+    assert len(names) == 9 + 88 + 110 + 216
 
 
 # --- Positions ---------------------------------------------------------------------------
@@ -324,3 +334,92 @@ def test_full_sheets_include_facts(eng):
     assert "Superficie : 506 degrés carrés (31e sur 88)" in cnc
     cru = eng.info(eng.find("Croix du Sud"))
     assert "Plus petite des 88 constellations" in cru
+
+
+# --- Ciel profond (catalogue de Messier) ---------------------------------------------------
+
+@pytest.mark.parametrize("m,iso", [(31, "2026-12-15T22:00:00Z"), (42, "2026-12-15T22:00:00Z"),
+                                   (13, "2027-06-21T03:30:00Z"), (104, "2027-06-21T03:30:00Z")])
+def test_messier_positions_match_reference(eng, m, iso):
+    line = next(l for l in open(os.path.join(os.path.dirname(__file__), "../../app/src/main/assets/messier.txt"),
+                                encoding="utf-8") if l.startswith(f"{m}|"))
+    _, ra, dec, *_ = line.split("|")
+    astronomy.DefineStar(astronomy.Body.Star1, float(ra) / 15.0, float(dec), 1000)
+    t, obs = ref_time(iso), astronomy.Observer(*PARIS)
+    eq = astronomy.Equator(astronomy.Body.Star1, t, obs, True, True)
+    h = astronomy.Horizon(t, obs, eq.ra, eq.dec, astronomy.Refraction.Normal)
+    eng.update(iso)
+    az, alt = eng.altaz(eng.search(f"M{m}")[0])
+    assert abs(alt - h.altitude) < 0.05
+    assert abs((az - h.azimuth + 180) % 360 - 180) * math.cos(math.radians(alt)) < 0.05
+
+
+def test_messier_drawn_and_in_crosshair(eng):
+    eng.update("2026-12-15T22:00:00Z")
+    eng.set_target(0)
+    eng.aim_at("Galaxie d'Andromède", 0.3, 0.2)
+    f = eng.frame(W, H, DP)
+    shapes = [d for op in ops_of(f, 13) for d in [op[1 + 5 * k:6 + 5 * k] for k in range(int(op[0]))]]
+    assert sum(s[3] == 0 for s in shapes) >= 3                 # M31, M32 et M110
+    assert "M31" in f.labels and "M110" not in f.labels        # numéros voisins non superposés
+    assert eng.name(eng.center) == "Galaxie d'Andromède"
+    text = eng.center_text()
+    assert text[1] == "Galaxie spirale · M31 · Andromède"
+    assert text[2] == "Magnitude 3,4 · à ≈ 2,5 millions d'années-lumière"
+    assert text[3] == "Visible à l'œil nu"
+
+
+def test_messier_full_sheet(eng):
+    eng.update("2026-12-15T22:00:00Z")
+    m57 = eng.info(eng.search("M57")[0])
+    assert m57[0] == "Nébuleuse de l'Anneau"
+    assert m57[1] == "Nébuleuse planétaire · M57 · Lyre"
+    assert "Magnitude : 8,8 · Petit télescope conseillé" in m57
+    assert "Taille apparente : 1,4′" in m57
+    assert "Distance : ≈ 2 300 années-lumière" in m57
+    m31 = eng.info(eng.search("M31")[0])
+    assert "Taille apparente : 178′ (≈ 3,0°)" in m31
+    assert any(l.startswith("Lever ") or l.startswith("Toujours") for l in m31)
+    m2 = eng.info(eng.search("M2")[0])
+    assert m2[:2] == ["M2", "Amas globulaire · Verseau"]
+
+
+def test_messier_pick_by_touch(eng):
+    eng.update("2026-12-15T22:00:00Z")
+    eng.aim_at("Pléiades")
+    eng.frame(W, H, DP)
+    assert eng.name(eng.pick(W / 2, H / 2)) == "Pléiades"
+
+
+# --- Contours dessinés des constellations ----------------------------------------------------
+
+@pytest.mark.parametrize("name", ["Lion", "Orion", "Scorpion"])
+def test_outline_of_aimed_constellation(eng, name):
+    eng.update("2027-06-21T03:30:00Z" if name == "Scorpion" else "2026-12-15T22:00:00Z")
+    eng.aim_at(name)
+    f = eng.frame(W, H, DP, fov=90)
+    (out,) = ops_of(f, 14)
+    alpha, n = out[0], int(out[1])
+    assert alpha > 0 and n > 100
+    xs, ys = out[2::2], out[3::2]
+    # le contour entoure la figure : il couvre une bonne part de l'écran, centré
+    assert min(xs) < W / 2 < max(xs) and min(ys) < H / 2 < max(ys)
+    assert not ops_of(eng.frame(W, H, DP, fov=90, lines=False), 14)     # bouton « Figures » coupé
+
+
+def _constellation_names():
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "app", "src", "main", "assets", "constellations.txt")
+    return [line.split("|")[2] for line in open(path, encoding="utf-8") if line.strip() and not line.startswith("#")]
+
+
+def test_every_constellation_has_an_outline(eng):
+    """Les 88 constellations ont un contour, visible quand on vise leur figure (même faible)."""
+    eng.update("2026-12-15T22:00:00Z")
+    names = _constellation_names()
+    assert len(names) == 88
+    missing = []
+    for name in names:
+        eng.aim_at(name)
+        if not ops_of(eng.frame(W, H, DP, fov=90), 14):
+            missing.append(name)
+    assert not missing

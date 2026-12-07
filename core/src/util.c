@@ -43,7 +43,7 @@ static const char *MONTHS[] = {"janv.", "févr.", "mars", "avr.", "mai", "juin",
 static void local_tm(double ms, struct tm *out)
 {
     time_t t = (time_t)floor(ms / 1000.0);
-    localtime_r(&t, out);
+    fm_localtime(&t, out);
 }
 
 void fm_bdate(fm_buf *b, double ms)

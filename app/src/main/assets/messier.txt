@@ -1,0 +1,112 @@
+# Catalogue de Messier (CC0) - généré depuis data-src/messier.json
+# n|ra|dec|mag|taille|forme|constellation|nom|alias|type|distance|faits…
+1|83.6250|22.0167|8.4|6|NB|Tau|Nébuleuse du Crabe|M1, NGC 1952, Crab Nebula, M 1|Rémanent de supernova|6500|Reste de l'explosion d'une étoile observée par des astronomes chinois en 1054|Un pulsar, étoile à neutrons qui tourne 30 fois par seconde, se cache en son centre|C'est en la prenant pour une comète que Messier eut l'idée de son catalogue
+2|323.3750|-0.8167|6.5|16|GC|Aqr|M2|NGC 7089, M 2|Amas globulaire|37500|Environ 150 000 étoiles, parmi les plus vieilles de la Galaxie
+3|205.5500|28.3833|6.2|18|GC|CVn|M3|NGC 5272, M 3|Amas globulaire|33900|Riche en étoiles variables : plus de 200 y ont été recensées|Premier objet du catalogue découvert par Messier lui-même (1764)
+4|245.9000|-26.5333|5.6|36|GC|Sco|M4|NGC 6121, M 4|Amas globulaire|7200|Un des amas globulaires les plus proches de nous|Facile à trouver à 1,3° à l'ouest d'Antarès
+5|229.6500|2.0833|5.6|23|GC|Ser|M5|NGC 5904, M 5|Amas globulaire|24500|Âgé d'environ 13 milliards d'années|Un des plus beaux amas globulaires du ciel boréal
+6|265.0250|-32.2167|4.2|25|OC|Sco|Amas du Papillon|M6, NGC 6405, Butterfly Cluster, M 6|Amas ouvert|1600|Ses étoiles dessinent un papillon aux ailes ouvertes
+7|268.4750|-34.8167|3.3|80|OC|Sco|Amas de Ptolémée|M7, NGC 6475, Ptolemy Cluster, M 7|Amas ouvert|980|Déjà décrit par Ptolémée vers l'an 130|Visible à l'œil nu au-dessus du dard du Scorpion
+8|270.9500|-24.3833|6.0|90|NB|Sgr|Nébuleuse de la Lagune|M8, NGC 6523, Lagoon Nebula, M 8|Nébuleuse en émission|4100|Pouponnière d'étoiles traversée par une bande sombre, la « lagune »|Visible à l'œil nu sous un ciel bien noir
+9|259.8000|-18.5167|7.7|12|GC|Oph|M9|NGC 6333, M 9|Amas globulaire|25800|Proche du centre de la Galaxie, en partie voilé par des poussières
+10|254.2750|-4.1000|6.6|20|GC|Oph|M10|NGC 6254, M 10|Amas globulaire|14300|Voisin de M12 : les deux amas tiennent dans le même champ de jumelles
+11|282.7750|-6.2667|6.3|14|OC|Sct|Amas du Canard sauvage|M11, NGC 6705, Wild Duck Cluster, M 11|Amas ouvert|6200|Un des amas ouverts les plus riches : près de 3 000 étoiles|Au télescope, ses étoiles rappellent un vol de canards en V
+12|251.8000|-1.9500|6.7|16|GC|Oph|M12|NGC 6218, M 12|Amas globulaire|16000|A perdu une grande partie de ses petites étoiles, arrachées par la Galaxie
+13|250.4250|36.4667|5.8|20|GC|Her|Grand amas d'Hercule|M13, NGC 6205, Great Globular Cluster in Hercules, M 13|Amas globulaire|22200|Plusieurs centaines de milliers d'étoiles serrées dans une boule de 145 années-lumière|Cible du message radio d'Arecibo envoyé en 1974|Visible aux jumelles comme une petite boule floue
+14|264.4000|-3.2500|7.6|11|GC|Oph|M14|NGC 6402, M 14|Amas globulaire|30300|Une nova y a été photographiée en 1938, découverte seulement en 1964
+15|322.5000|12.1667|6.2|18|GC|Peg|M15|NGC 7078, M 15|Amas globulaire|33600|Un des amas globulaires les plus denses connus|Contient une nébuleuse planétaire, Pease 1, chose rare
+16|274.7000|-13.7833|6.0|35|NB|Ser|Nébuleuse de l'Aigle|M16, NGC 6611, Eagle Nebula, M 16|Amas et nébuleuse en émission|7000|Abrite les « Piliers de la création » photographiés par Hubble en 1995|Un jeune amas d'étoiles y éclaire le gaz qui l'a vu naître
+17|275.2000|-16.1833|6.0|11|NB|Sgr|Nébuleuse Oméga|M17, NGC 6618, Omega Nebula, M 17|Nébuleuse en émission|5500|Aussi appelée nébuleuse du Cygne pour sa forme|Une des régions de formation d'étoiles les plus actives de la Galaxie
+18|274.9750|-17.1333|7.5|9|OC|Sgr|M18|NGC 6613, M 18|Amas ouvert|4900|Petit amas jeune, d'environ 30 millions d'années
+19|255.6500|-26.2667|6.8|17|GC|Oph|M19|NGC 6273, M 19|Amas globulaire|28700|Un des amas globulaires les plus aplatis
+20|270.6500|-23.0333|6.3|28|NB|Sgr|Nébuleuse Trifide|M20, NGC 6514, Trifid Nebula, M 20|Nébuleuse en émission et par réflexion|5200|Trois bandes sombres la partagent en trois lobes|Mélange rare de nébuleuse rouge (émission) et bleue (réflexion)
+21|271.1500|-22.5000|6.5|13|OC|Sgr|M21|NGC 6531, M 21|Amas ouvert|4250|Voisin de la nébuleuse Trifide, dans le même champ de jumelles
+22|279.1000|-23.9000|5.1|32|GC|Sgr|M22|NGC 6656, M 22|Amas globulaire|10600|Un des amas globulaires les plus brillants du ciel|Un des premiers découverts, en 1665
+23|269.2000|-19.0167|6.9|27|OC|Sgr|M23|NGC 6494, M 23|Amas ouvert|2150|Environ 150 étoiles, faciles à résoudre aux jumelles
+24|274.2250|-18.4833|4.6|90|OC|Sgr|Petit nuage du Sagittaire|M24, IC 4715, Sagittarius Star Cloud, M 24|Nuage d'étoiles|10000|Pas un amas : une fenêtre dans les poussières, ouverte sur un bras de la Galaxie|Visible à l'œil nu dans la Voie lactée d'été
+25|277.9000|-19.2500|4.6|32|OC|Sgr|M25|IC 4725, M 25|Amas ouvert|2000|Contient l'étoile variable U Sagittarii, une céphéide
+26|281.3000|-9.4000|8.0|15|OC|Sct|M26|NGC 6694, M 26|Amas ouvert|5000|Amas discret, éclipsé par son voisin M11
+27|299.9000|22.7167|7.5|8|PN|Vul|Nébuleuse de l'Haltère|M27, NGC 6853, Dumbbell Nebula, M 27|Nébuleuse planétaire|1360|Première nébuleuse planétaire découverte, par Messier en 1764|Enveloppe de gaz rejetée par une étoile mourante|Visible aux jumelles
+28|276.1250|-24.8667|6.8|11|GC|Sgr|M28|NGC 6626, M 28|Amas globulaire|17900|Premier amas globulaire où un pulsar milliseconde a été découvert (1987)
+29|305.9750|38.5167|7.1|7|OC|Cyg|M29|NGC 6913, M 29|Amas ouvert|4000|Petit amas jeune au cœur de la Voie lactée du Cygne
+30|325.1000|-23.1833|7.2|12|GC|Cap|M30|NGC 7099, M 30|Amas globulaire|27100|Son cœur s'est effondré : les étoiles y sont extrêmement serrées
+31|10.6750|41.2667|3.4|178|G|And|Galaxie d'Andromède|M31, NGC 224, Andromeda Galaxy, M 31|Galaxie spirale|2500000|L'objet le plus lointain visible à l'œil nu|Environ 1 000 milliards d'étoiles|Elle fonce vers nous et fusionnera avec notre Galaxie dans 4 à 5 milliards d'années|Sa lumière est partie il y a 2,5 millions d'années
+32|10.6750|40.8667|8.1|8|G|And|M32|NGC 221, M 32|Galaxie elliptique naine|2490000|Satellite de la galaxie d'Andromède, au bord de son disque
+33|23.4750|30.6500|5.7|73|G|Tri|Galaxie du Triangle|M33, NGC 598, Triangulum Galaxy, M 33|Galaxie spirale|2730000|Troisième plus grande galaxie du Groupe local|Visible à l'œil nu sous un ciel parfaitement noir
+34|40.5000|42.7833|5.5|35|OC|Per|M34|NGC 1039, M 34|Amas ouvert|1500|Une centaine d'étoiles, belles aux jumelles
+35|92.2250|24.3333|5.3|28|OC|Gem|M35|NGC 2168, M 35|Amas ouvert|2800|Visible aux jumelles près du pied de Castor|Un amas plus lointain, NGC 2158, apparaît juste à côté
+36|84.0250|34.1333|6.3|12|OC|Aur|M36|NGC 1960, M 36|Amas ouvert|4100|Un des trois amas du Cocher alignés avec M37 et M38
+37|88.1000|32.5500|6.2|24|OC|Aur|M37|NGC 2099, M 37|Amas ouvert|4500|Le plus riche des trois amas du Cocher : plus de 500 étoiles
+38|82.1750|35.8333|7.4|21|OC|Aur|M38|NGC 1912, M 38|Amas ouvert|4200|Ses étoiles brillantes dessinent une croix
+39|323.0500|48.4333|4.6|32|OC|Cyg|M39|NGC 7092, M 39|Amas ouvert|1000|Amas lâche et proche, superbe aux jumelles
+40|185.6000|58.0833|8.4|1|OC|UMa|M40|Winnecke 4, M 40|Étoile double|510|Messier y cherchait une nébuleuse signalée par Hevelius et n'a trouvé que ces deux étoiles|Les deux étoiles ne sont qu'alignées par hasard
+41|101.5000|-20.7333|4.5|38|OC|CMa|M41|NGC 2287, M 41|Amas ouvert|2300|À 4° au sud de Sirius, visible à l'œil nu sous un ciel noir|Peut-être déjà noté par Aristote vers 325 av. J.-C.
+42|83.8500|-5.4500|4.0|85|NB|Ori|Grande nébuleuse d'Orion|M42, NGC 1976, Orion Nebula, M 42|Nébuleuse en émission|1344|La plus brillante des nébuleuses, visible à l'œil nu dans l'épée d'Orion|Pouponnière où naissent des milliers d'étoiles|En son cœur, les quatre étoiles du Trapèze l'illuminent
+43|83.9000|-5.2667|9.0|20|NB|Ori|Nébuleuse de De Mairan|M43, NGC 1982, De Mairan's Nebula, M 43|Nébuleuse en émission|1600|Partie de la grande nébuleuse d'Orion, séparée par une bande de poussières
+44|130.0250|19.9833|3.7|95|OC|Cnc|Amas de la Crèche|M44, NGC 2632, Beehive Cluster, Praesepe, M 44|Amas ouvert|577|Connu depuis l'Antiquité comme une petite nuée|Galilée y compta une quarantaine d'étoiles avec sa lunette en 1609|Superbe aux jumelles
+45|56.7500|24.1167|1.6|110|OC|Tau|Pléiades|M45, Mel 22, Pleiades, Seven Sisters, Subaru, M 45|Amas ouvert|444|On y distingue 6 ou 7 étoiles à l'œil nu, plus de 1 000 en réalité|Amas jeune : environ 100 millions d'années|Au Japon, son nom Subaru a été donné à une marque automobile
+46|115.4500|-14.8167|6.1|27|OC|Pup|M46|NGC 2437, M 46|Amas ouvert|5400|Une nébuleuse planétaire, NGC 2438, se projette devant lui
+47|114.1500|-14.5000|4.2|30|OC|Pup|M47|NGC 2422, M 47|Amas ouvert|1600|Messier s'était trompé dans sa position : il fut perdu jusqu'en 1959
+48|123.4500|-5.8000|5.5|54|OC|Hya|M48|NGC 2548, M 48|Amas ouvert|1500|Lui aussi longtemps « perdu » à cause d'une erreur de position de Messier
+49|187.4500|8.0000|8.4|9|G|Vir|M49|NGC 4472, M 49|Galaxie elliptique géante|56000000|La plus brillante galaxie de l'amas de la Vierge|Première galaxie de l'amas de la Vierge découverte (1771)
+50|105.8000|-8.3333|5.9|16|OC|Mon|M50|NGC 2323, M 50|Amas ouvert|3200|Environ 200 étoiles, dont une géante rouge bien visible
+51|202.4750|47.2000|8.4|11|G|CVn|Galaxie du Tourbillon|M51, NGC 5194, Whirlpool Galaxy, M 51|Galaxie spirale|23000000|Première galaxie dont on a vu la structure en spirale (Lord Rosse, 1845)|Sa compagne NGC 5195 l'attire et déforme un de ses bras
+52|351.0500|61.5833|7.3|13|OC|Cas|M52|NGC 7654, M 52|Amas ouvert|5000|Près de la nébuleuse de la Bulle (NGC 7635)
+53|198.2250|18.1667|7.6|13|GC|Com|M53|NGC 5024, M 53|Amas globulaire|58000|Un des amas globulaires les plus éloignés du centre de la Galaxie
+54|283.7750|-30.4833|7.6|12|GC|Sgr|M54|NGC 6715, M 54|Amas globulaire|87000|N'appartient pas à notre Galaxie : il vient de la galaxie naine du Sagittaire|Premier amas extragalactique identifié (1994)
+55|295.0000|-30.9667|6.3|19|GC|Sgr|M55|NGC 6809, M 55|Amas globulaire|17600|Amas peu concentré, facile à résoudre en étoiles au télescope
+56|289.1500|30.1833|8.3|9|GC|Lyr|M56|NGC 6779, M 56|Amas globulaire|32900|Situé à mi-chemin entre Albireo et Sulafat
+57|283.4000|33.0333|8.8|1.4|PN|Lyr|Nébuleuse de l'Anneau|M57, NGC 6720, Ring Nebula, M 57|Nébuleuse planétaire|2300|Anneau de gaz expulsé par une étoile semblable au Soleil en fin de vie|Au télescope, un petit beignet de fumée entre Sheliak et Sulafat
+58|189.4250|11.8167|9.7|6|G|Vir|M58|NGC 4579, M 58|Galaxie spirale barrée|62000000|Une des galaxies les plus brillantes de l'amas de la Vierge
+59|190.5000|11.6500|9.6|5|G|Vir|M59|NGC 4621, M 59|Galaxie elliptique|60000000|Galaxie elliptique de l'amas de la Vierge
+60|190.9250|11.5500|8.8|7|G|Vir|M60|NGC 4649, M 60|Galaxie elliptique|55000000|Abrite un trou noir d'environ 4,5 milliards de masses solaires
+61|185.4750|4.4667|9.7|6|G|Vir|M61|NGC 4303, M 61|Galaxie spirale|52500000|Record de supernovas observées pour une galaxie de Messier
+62|255.3000|-30.1167|6.5|15|GC|Oph|M62|NGC 6266, M 62|Amas globulaire|22200|Déformé par la proximité du centre de la Galaxie
+63|198.9500|42.0333|8.6|12|G|CVn|Galaxie du Tournesol|M63, NGC 5055, Sunflower Galaxy, M 63|Galaxie spirale|29000000|Ses bras courts et nombreux évoquent les pétales d'un tournesol
+64|194.1750|21.6833|8.5|10|G|Com|Galaxie de l'Œil noir|M64, NGC 4826, Black Eye Galaxy, M 64|Galaxie spirale|17000000|Une bande de poussière sombre lui donne un « œil au beurre noir »|Son gaz extérieur tourne dans le sens inverse de ses étoiles
+65|169.7250|13.0833|9.3|10|G|Leo|M65|NGC 3623, M 65|Galaxie spirale|35000000|Membre du triplet du Lion avec M66 et NGC 3628
+66|170.0500|12.9833|8.9|9|G|Leo|M66|NGC 3627, M 66|Galaxie spirale|36000000|Ses bras sont déformés par ses voisines du triplet du Lion
+67|132.8250|11.8167|6.1|30|OC|Cnc|M67|NGC 2682, M 67|Amas ouvert|2700|Un des plus vieux amas ouverts connus : environ 4 milliards d'années|Ses étoiles ont à peu près l'âge et la composition du Soleil
+68|189.8750|-26.7500|7.8|11|GC|Hya|M68|NGC 4590, M 68|Amas globulaire|33000|Venu d'une galaxie naine absorbée par la nôtre, selon ses mouvements
+69|277.8500|-32.3500|7.6|10|GC|Sgr|M69|NGC 6637, M 69|Amas globulaire|29700|Un des amas globulaires les plus riches en métaux
+70|280.8000|-32.3000|7.9|8|GC|Sgr|M70|NGC 6681, M 70|Amas globulaire|29400|La comète Hale-Bopp est passée devant lui en 1995, peu après sa découverte
+71|298.4500|18.7833|8.2|7|GC|Sge|M71|NGC 6838, M 71|Amas globulaire|13000|Si peu dense qu'on l'a longtemps pris pour un amas ouvert
+72|313.3750|-12.5333|9.3|7|GC|Aqr|M72|NGC 6981, M 72|Amas globulaire|54600|Un des amas globulaires les plus lointains du catalogue
+73|314.7500|-12.6333|9.0|3|OC|Aqr|M73|NGC 6994, M 73|Astérisme|2000|Quatre étoiles sans lien entre elles, alignées par hasard
+74|24.1750|15.7833|9.4|10|G|Psc|Galaxie Fantôme|M74, NGC 628, Phantom Galaxy, M 74|Galaxie spirale|32000000|Galaxie vue de face, réputée la plus difficile du catalogue à observer
+75|301.5250|-21.9167|8.5|7|GC|Sgr|M75|NGC 6864, M 75|Amas globulaire|67500|Un des amas globulaires les plus concentrés
+76|25.6000|51.5667|10.1|3|PN|Per|Petite Haltère|M76, NGC 650, Little Dumbbell Nebula, M 76|Nébuleuse planétaire|2500|Un des objets les plus faibles du catalogue
+77|40.6750|-0.0167|8.9|7|G|Cet|Cetus A|M77, NGC 1068, Cetus A, M 77|Galaxie spirale de Seyfert|47000000|Son noyau très actif est alimenté par un trou noir supermassif
+78|86.6750|0.0500|8.3|8|NB|Ori|M78|NGC 2068, M 78|Nébuleuse par réflexion|1350|Nuage de poussières qui reflète la lumière d'étoiles voisines
+79|81.1250|-24.5500|7.7|9|GC|Lep|M79|NGC 1904, M 79|Amas globulaire|41000|Peut-être venu de la galaxie naine du Grand Chien, absorbée par la nôtre
+80|244.2500|-22.9833|7.3|10|GC|Sco|M80|NGC 6093, M 80|Amas globulaire|32600|Une nova y a brillé en 1860, visible à l'œil nu
+81|148.9000|69.0667|6.9|27|G|UMa|Galaxie de Bode|M81, NGC 3031, Bode's Galaxy, M 81|Galaxie spirale|11800000|Avec M82, une des paires de galaxies les plus observées|Visible aux jumelles sous un bon ciel
+82|148.9500|69.6833|8.4|11|G|UMa|Galaxie du Cigare|M82, NGC 3034, Cigar Galaxy, M 82|Galaxie à flambée d'étoiles|11500000|Forme des étoiles dix fois plus vite que notre Galaxie, sous l'effet de M81|Des vents de gaz s'échappent de part et d'autre de son disque
+83|204.2500|-29.8667|7.5|13|G|Hya|Galaxie du Moulinet austral|M83, NGC 5236, Southern Pinwheel Galaxy, M 83|Galaxie spirale barrée|15000000|Une des galaxies spirales les plus proches et les plus brillantes
+84|186.2750|12.8833|9.1|6|G|Vir|M84|NGC 4374, M 84|Galaxie lenticulaire|60000000|Au début de la « chaîne de Markarian », une file de galaxies de la Vierge
+85|186.3500|18.1833|9.1|7|G|Com|M85|NGC 4382, M 85|Galaxie lenticulaire|60000000|La plus au nord des galaxies de l'amas de la Vierge
+86|186.5500|12.9500|8.9|9|G|Vir|M86|NGC 4406, M 86|Galaxie lenticulaire|52000000|Se rapproche de nous, contrairement à presque toutes les galaxies
+87|187.7000|12.3833|8.6|8|G|Vir|Virgo A|M87, NGC 4486, Virgo A, M 87|Galaxie elliptique géante|53500000|Son trou noir de 6,5 milliards de masses solaires est le premier jamais photographié (2019)|Un jet de matière de 5 000 années-lumière jaillit de son centre|Entourée de plus de 10 000 amas globulaires
+88|188.0000|14.4167|9.6|7|G|Com|M88|NGC 4501, M 88|Galaxie spirale|47000000|Une des spirales les plus nettes de l'amas de la Vierge
+89|188.9250|12.5500|9.8|5|G|Vir|M89|NGC 4552, M 89|Galaxie elliptique|50000000|Presque parfaitement ronde
+90|189.2000|13.1667|9.5|10|G|Vir|M90|NGC 4569, M 90|Galaxie spirale|58700000|Perd son gaz en traversant l'amas de la Vierge
+91|188.8500|14.5000|10.2|5|G|Com|M91|NGC 4548, M 91|Galaxie spirale barrée|63000000|L'objet le plus faible du catalogue, longtemps « perdu »
+92|259.2750|43.1333|6.4|14|GC|Her|M92|NGC 6341, M 92|Amas globulaire|26700|Souvent négligé à côté de M13, il est pourtant presque aussi beau|Un des plus vieux amas de la Galaxie
+93|116.1500|-23.8667|6.2|22|OC|Pup|M93|NGC 2447, M 93|Amas ouvert|3600|Ses étoiles brillantes dessinent une pointe de flèche
+94|192.7250|41.1167|8.2|11|G|CVn|Galaxie de l'Œil de chat|M94, NGC 4736, Cat's Eye Galaxy, M 94|Galaxie spirale|16000000|Un anneau de jeunes étoiles entoure son noyau brillant
+95|161.0000|11.7000|9.7|7|G|Leo|M95|NGC 3351, M 95|Galaxie spirale barrée|33000000|Sa barre centrale est entourée d'un anneau de formation d'étoiles
+96|161.7000|11.8167|9.2|7|G|Leo|M96|NGC 3368, M 96|Galaxie spirale|31000000|La plus brillante du groupe de galaxies du Lion I
+97|168.7000|55.0167|9.9|3.4|PN|UMa|Nébuleuse du Hibou|M97, NGC 3587, Owl Nebula, M 97|Nébuleuse planétaire|2030|Deux taches sombres lui font des yeux de hibou
+98|183.4500|14.9000|10.1|10|G|Com|M98|NGC 4192, M 98|Galaxie spirale|44400000|Vue presque par la tranche, et se rapproche de nous
+99|184.7000|14.4167|9.9|5|G|Com|M99|NGC 4254, M 99|Galaxie spirale|50200000|Un de ses bras est étiré par une rencontre avec une autre galaxie
+100|185.7250|15.8167|9.3|7|G|Com|M100|NGC 4321, M 100|Galaxie spirale|55000000|Belle spirale vue de face, semblable à notre Galaxie
+101|210.8000|54.3500|7.9|29|G|UMa|Galaxie du Moulinet|M101, NGC 5457, Pinwheel Galaxy, M 101|Galaxie spirale|21000000|Près de deux fois plus grande que notre Galaxie|Une supernova y a été visible aux jumelles en 2011 et en 2023
+102|226.6250|55.7667|9.9|5|G|Dra|Galaxie du Fuseau|M102, NGC 5866, Spindle Galaxy, M 102|Galaxie lenticulaire|50000000|Vue par la tranche, coupée en deux par une fine bande de poussière|Son identification avec l'objet de Messier reste discutée
+103|23.3000|60.7000|7.4|6|OC|Cas|M103|NGC 581, M 103|Amas ouvert|8500|Dernier objet de la liste publiée par Messier en 1781
+104|190.0000|-11.6167|8.0|9|G|Vir|Galaxie du Sombrero|M104, NGC 4594, Sombrero Galaxy, M 104|Galaxie spirale|29300000|Un bulbe brillant et un anneau de poussière lui donnent l'air d'un chapeau mexicain|Ajoutée au catalogue en 1921, d'après les notes de Messier
+105|161.9500|12.5833|9.3|5|G|Leo|M105|NGC 3379, M 105|Galaxie elliptique|32000000|Galaxie elliptique de référence pour les astronomes
+106|184.7500|47.3000|8.4|19|G|CVn|M106|NGC 4258, M 106|Galaxie spirale|23700000|Un maser naturel en son centre a permis de mesurer précisément sa distance
+107|248.1250|-13.0500|7.9|13|GC|Oph|M107|NGC 6171, M 107|Amas globulaire|20900|Ajouté au catalogue en 1947, d'après les notes de Pierre Méchain
+108|167.8750|55.6667|10.0|8|G|UMa|Galaxie de la Planche de surf|M108, NGC 3556, Surfboard Galaxy, M 108|Galaxie spirale barrée|46000000|Vue presque par la tranche, à côté de la nébuleuse du Hibou
+109|179.4000|53.3833|9.8|8|G|UMa|M109|NGC 3992, M 109|Galaxie spirale barrée|83500000|Juste à côté de Phecda, dans la Grande Ourse
+110|10.1000|41.6833|8.5|22|G|And|M110|NGC 205, M 110|Galaxie elliptique naine|2690000|Second satellite brillant de la galaxie d'Andromède|Dernier objet ajouté au catalogue, en 1967

@@ -23,10 +23,11 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ASSETS = os.path.join(ROOT, "app", "src", "main", "assets")
 
-KIND_SUN, KIND_MOON, KIND_PLANET, KIND_STAR, KIND_CONSTELLATION = 1, 2, 3, 4, 5
+KIND_SUN, KIND_MOON, KIND_PLANET, KIND_STAR, KIND_CONSTELLATION, KIND_DSO = 1, 2, 3, 4, 5, 6
 (OP_END, OP_BACKGROUND, OP_GROUND, OP_HORIZON, OP_LINES, OP_STARS, OP_TEXT, OP_SUN, OP_MOON,
- OP_PLANET, OP_TARGET, OP_ARROW, OP_RETICLE) = range(13)
-TEXT_LABEL, TEXT_CONSTELLATION, TEXT_CARDINAL, TEXT_CARDINAL_MINOR, TEXT_GUIDE = range(5)
+ OP_PLANET, OP_TARGET, OP_ARROW, OP_RETICLE, OP_DSO, OP_OUTLINE) = range(15)
+TEXT_LABEL, TEXT_CONSTELLATION, TEXT_CARDINAL, TEXT_CARDINAL_MINOR, TEXT_GUIDE, TEXT_DSO = range(6)
+DSO_GALAXY, DSO_GLOBULAR, DSO_OPEN, DSO_NEBULA, DSO_PLANETARY = range(5)
 FLAG_ANIMATING, FLAG_TARGET_ENTERED = 1, 2
 
 
@@ -56,6 +57,8 @@ def _load():
         "fm_load_names": (i, [p, s, C.c_size_t]), "fm_load_facts": (i, [p, s, C.c_size_t]),
         "fm_center": (i, [p]), "fm_center_text": (i, [p, s, i]),
         "fm_star_count": (i, [p]), "fm_constellation_count": (i, [p]),
+        "fm_load_messier": (i, [p, s, C.c_size_t]), "fm_dso_count": (i, [p]),
+        "fm_load_outlines": (i, [p, s, C.c_size_t]),
         "fm_set_location": (None, [p, d, d, d, i]), "fm_set_declination": (None, [p, d]),
         "fm_set_azimuth_offset": (None, [p, d]), "fm_get_azimuth_offset": (d, [p]),
         "fm_update": (None, [p, d]),
@@ -110,7 +113,8 @@ class Engine:
         self._lib = lib()
         self._h = self._lib.fm_create()
         for fn, name in (("fm_load_stars", "stars.csv"), ("fm_load_constellations", "constellations.txt"),
-                         ("fm_load_names", "names.txt"), ("fm_load_facts", "facts.txt")):
+                         ("fm_load_names", "names.txt"), ("fm_load_facts", "facts.txt"),
+                         ("fm_load_messier", "messier.txt"), ("fm_load_outlines", "outlines.txt")):
             data = open(os.path.join(assets, name), "rb").read()
             if getattr(self._lib, fn)(self._h, data, len(data)) < 0:
                 raise RuntimeError(f"échec du chargement de {name}")
@@ -127,6 +131,9 @@ class Engine:
 
     @property
     def constellation_count(self): return self._lib.fm_constellation_count(self._h)
+
+    @property
+    def dso_count(self): return self._lib.fm_dso_count(self._h)
 
     def set_location(self, lat, lon, alt_m=0.0, is_default=False):
         self._lib.fm_set_location(self._h, lat, lon, alt_m, int(is_default))

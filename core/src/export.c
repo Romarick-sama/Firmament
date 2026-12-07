@@ -13,4 +13,5 @@ void *fm__keep[] = {
     (void *)fm_pick, (void *)fm_search, (void *)fm_name, (void *)fm_describe_short, (void *)fm_altaz,
     (void *)fm_info, (void *)fm_refresh_guide, (void *)fm_guide_text, (void *)fm_status_text,
     (void *)fm_calibrate, (void *)fm_load_facts, (void *)fm_center, (void *)fm_center_text,
+    (void *)fm_load_messier, (void *)fm_dso_count, (void *)fm_load_outlines,
 };

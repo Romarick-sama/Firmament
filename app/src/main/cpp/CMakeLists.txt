@@ -14,4 +14,7 @@ if(ANDROID)
 else()
     find_package(JNI REQUIRED)
     target_include_directories(firmament PRIVATE ${JNI_INCLUDE_DIRS})
+    if(WIN32)
+        set_target_properties(firmament PROPERTIES PREFIX "")   # System.loadLibrary cherche firmament.dll
+    endif()
 endif()

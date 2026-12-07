@@ -10,9 +10,10 @@ object Native {
     const val OP_END = 0; const val OP_BACKGROUND = 1; const val OP_GROUND = 2; const val OP_HORIZON = 3
     const val OP_LINES = 4; const val OP_STARS = 5; const val OP_TEXT = 6; const val OP_SUN = 7
     const val OP_MOON = 8; const val OP_PLANET = 9; const val OP_TARGET = 10; const val OP_ARROW = 11
-    const val OP_RETICLE = 12
+    const val OP_RETICLE = 12; const val OP_DSO = 13; const val OP_OUTLINE = 14
     const val TEXT_LABEL = 0; const val TEXT_CONSTELLATION = 1; const val TEXT_CARDINAL = 2
-    const val TEXT_CARDINAL_MINOR = 3; const val TEXT_GUIDE = 4
+    const val TEXT_CARDINAL_MINOR = 3; const val TEXT_GUIDE = 4; const val TEXT_DSO = 5
+    const val DSO_GALAXY = 0; const val DSO_GLOBULAR = 1; const val DSO_OPEN = 2; const val DSO_NEBULA = 3
     const val FLAG_ANIMATING = 1; const val FLAG_TARGET_ENTERED = 2
 
     @JvmStatic external fun create(): Long
@@ -21,6 +22,8 @@ object Native {
     @JvmStatic external fun loadConstellations(h: Long, data: ByteArray): Int
     @JvmStatic external fun loadNames(h: Long, data: ByteArray): Int
     @JvmStatic external fun loadFacts(h: Long, data: ByteArray): Int
+    @JvmStatic external fun loadMessier(h: Long, data: ByteArray): Int
+    @JvmStatic external fun loadOutlines(h: Long, data: ByteArray): Int
 
     @JvmStatic external fun setLocation(h: Long, lat: Double, lon: Double, altM: Double, isDefault: Boolean)
     @JvmStatic external fun setDeclination(h: Long, deg: Double)

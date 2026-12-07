@@ -31,6 +31,8 @@ JNIEXPORT jint JNICALL FN(loadStars)(JNIEnv *env, jclass c, jlong h, jbyteArray 
 JNIEXPORT jint JNICALL FN(loadConstellations)(JNIEnv *env, jclass c, jlong h, jbyteArray d) { return load(env, h, d, fm_load_constellations); }
 JNIEXPORT jint JNICALL FN(loadNames)(JNIEnv *env, jclass c, jlong h, jbyteArray d) { return load(env, h, d, fm_load_names); }
 JNIEXPORT jint JNICALL FN(loadFacts)(JNIEnv *env, jclass c, jlong h, jbyteArray d) { return load(env, h, d, fm_load_facts); }
+JNIEXPORT jint JNICALL FN(loadMessier)(JNIEnv *env, jclass c, jlong h, jbyteArray d) { return load(env, h, d, fm_load_messier); }
+JNIEXPORT jint JNICALL FN(loadOutlines)(JNIEnv *env, jclass c, jlong h, jbyteArray d) { return load(env, h, d, fm_load_outlines); }
 
 JNIEXPORT void JNICALL FN(setLocation)(JNIEnv *env, jclass c, jlong h, jdouble lat, jdouble lon, jdouble alt, jboolean def)
 {

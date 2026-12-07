@@ -12,7 +12,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "python"))
-os.environ.setdefault("TZ", "Europe/Paris")
+# shortcut: le CRT Windows ignore les noms IANA ; CET sans heure d'été (toutes les scènes sont en hiver)
+os.environ.setdefault("TZ", "Europe/Paris" if hasattr(__import__("time"), "tzset") else "CET-1")
+sys.stdout.reconfigure(encoding="utf-8")   # console Windows (cp1252) : « ➤ », « ◎ »
 
 from firmament import Engine  # noqa: E402
 from firmament.render import render  # noqa: E402
@@ -27,6 +29,7 @@ SCENES = [
     ("lune", "2026-11-17T17:30:00Z", "Lune", 0, 0, 0, "Lune", 25),
     ("viseur_mars", "2026-12-15T22:00:00Z", "Mars", 0.4, 0.3, 0, None, 60),
     ("viseur_polaris", "2026-12-15T22:00:00Z", "Polaris", 0.3, 0.2, 0, None, 60),
+    ("viseur_andromede", "2026-12-15T22:00:00Z", "Galaxie d'Andromède", 0.3, 0.2, 0, None, 50),
 ]
 
 

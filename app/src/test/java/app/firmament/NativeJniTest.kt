@@ -24,13 +24,15 @@ class NativeJniTest {
         fun setUp() {
             val dirs = (System.getProperty("java.library.path") ?: "").split(File.pathSeparator)
             assumeTrue("Bibliothèque hôte absente (voir app/build.gradle.kts)",
-                dirs.any { File(it, "libfirmament.so").exists() })
+                dirs.any { File(it, System.mapLibraryName("firmament")).exists() })
             h = Native.create()
             val assets = File(System.getProperty("firmament.assets")!!)
             assertEquals(9096, Native.loadStars(h, File(assets, "stars.csv").readBytes()))
             assertEquals(88, Native.loadConstellations(h, File(assets, "constellations.txt").readBytes()))
             assertEquals(216, Native.loadNames(h, File(assets, "names.txt").readBytes()))
             assertTrue(Native.loadFacts(h, File(assets, "facts.txt").readBytes()) > 100)
+            assertEquals(110, Native.loadMessier(h, File(assets, "messier.txt").readBytes()))
+            assertEquals(88, Native.loadOutlines(h, File(assets, "outlines.txt").readBytes()))
             Native.setLocation(h, 48.8566, 2.3522, 35.0, false)
             Native.setDeclination(h, 2.0)
             Native.update(h, now)

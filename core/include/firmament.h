@@ -32,7 +32,8 @@ enum {
     FM_KIND_MOON = 2,
     FM_KIND_PLANET = 3,           /* index 0..6 : Mercure..Neptune */
     FM_KIND_STAR = 4,             /* index dans le catalogue d'étoiles */
-    FM_KIND_CONSTELLATION = 5     /* index dans la liste des constellations */
+    FM_KIND_CONSTELLATION = 5,    /* index dans la liste des constellations */
+    FM_KIND_DSO = 6               /* ciel profond : index dans le catalogue de Messier (M1 = 0) */
 };
 #define FM_ID(kind, index) ((fm_id)(((kind) << 24) | (index)))
 #define FM_ID_KIND(id) ((int)((id) >> 24))
@@ -52,7 +53,18 @@ enum {
     FM_OP_PLANET = 9,       /* x, y, rayon, rgb, alpha, anneaux (0/1)                 */
     FM_OP_TARGET = 10,      /* x, y, rayon : cible visible à l'écran                 */
     FM_OP_ARROW = 11,       /* x, y, rayon du fond, 4×(x, y) = pointe de flèche      */
-    FM_OP_RETICLE = 12      /* x, y, rayon, verrouillé (1 = un objet est dans le viseur) */
+    FM_OP_RETICLE = 12,     /* x, y, rayon, verrouillé (1 = un objet est dans le viseur) */
+    FM_OP_DSO = 13,         /* n, n×(x, y, rayon, forme FM_DSO_*, alpha)              */
+    FM_OP_OUTLINE = 14      /* alpha, n, n×(x0, y0, x1, y1) : contour dessiné de la constellation visée */
+};
+
+/* Formes de dessin du ciel profond (FM_OP_DSO). */
+enum {
+    FM_DSO_GALAXY = 0,          /* ellipse                                           */
+    FM_DSO_GLOBULAR = 1,        /* cercle barré d'une croix                          */
+    FM_DSO_OPEN = 2,            /* cercle pointillé                                  */
+    FM_DSO_NEBULA = 3,          /* carré aux coins arrondis                          */
+    FM_DSO_PLANETARY = 4        /* cercle à quatre branches                          */
 };
 
 /* Styles de texte de FM_OP_TEXT. */
@@ -61,7 +73,8 @@ enum {
     FM_TEXT_CONSTELLATION = 1,  /* nom de constellation, centré, en capitales        */
     FM_TEXT_CARDINAL = 2,       /* N, E, S, O : centré, grand                        */
     FM_TEXT_CARDINAL_MINOR = 3, /* NE, SE… : centré                                  */
-    FM_TEXT_GUIDE = 4           /* texte de guidage, centré, ambre                   */
+    FM_TEXT_GUIDE = 4,          /* texte de guidage, centré, ambre                   */
+    FM_TEXT_DSO = 5             /* nom d'objet du ciel profond (« M31 »), discret     */
 };
 
 /* Indicateurs renvoyés par fm_frame_flags(). */
@@ -90,8 +103,11 @@ int fm_load_stars(fm_engine *e, const char *text, size_t len);
 int fm_load_constellations(fm_engine *e, const char *text, size_t len);
 int fm_load_names(fm_engine *e, const char *text, size_t len);
 int fm_load_facts(fm_engine *e, const char *text, size_t len);   /* après les trois autres */
+int fm_load_messier(fm_engine *e, const char *text, size_t len); /* après les constellations */
+int fm_load_outlines(fm_engine *e, const char *text, size_t len);/* après les constellations */
 int fm_star_count(const fm_engine *e);
 int fm_constellation_count(const fm_engine *e);
+int fm_dso_count(const fm_engine *e);
 
 /* Observateur. La déclinaison magnétique vient du modèle WMM (GeomagneticField sur Android). */
 void fm_set_location(fm_engine *e, double lat, double lon, double alt_m, int is_default);

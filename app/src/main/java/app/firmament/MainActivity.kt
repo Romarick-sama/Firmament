@@ -110,6 +110,8 @@ class MainActivity : ComponentActivity(), SensorEventListener, LocationListener 
             Native.loadConstellations(engine, assets.open("constellations.txt").readBytes())
             Native.loadNames(engine, assets.open("names.txt").readBytes())
             Native.loadFacts(engine, assets.open("facts.txt").readBytes())
+            Native.loadMessier(engine, assets.open("messier.txt").readBytes())
+            Native.loadOutlines(engine, assets.open("outlines.txt").readBytes())
             Native.update(engine, System.currentTimeMillis().toDouble())
             ready = true
             main.post { b.sky.invalidate() }

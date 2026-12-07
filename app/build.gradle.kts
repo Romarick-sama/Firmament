@@ -1,6 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+// Clé de release : variables d'environnement (CI) ou local.properties (poste local, hors git).
+val localProps = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+fun secret(name: String): String? =
+    (System.getenv(name) ?: localProps.getProperty(name))?.takeIf { it.isNotBlank() }
+val releaseKeystore = secret("FIRMAMENT_KEYSTORE")?.let { path ->
+    rootProject.file(path).also { require(it.exists()) { "FIRMAMENT_KEYSTORE introuvable : $it" } }
 }
 
 android {
@@ -11,8 +23,8 @@ android {
         applicationId = "app.firmament"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
         }
@@ -26,13 +38,29 @@ android {
         }
     }
 
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = secret("FIRMAMENT_KEYSTORE_PASSWORD")
+                keyAlias = secret("FIRMAMENT_KEY_ALIAS") ?: "firmament"
+                // Keystore PKCS12 : même mot de passe pour la clé et le magasin.
+                keyPassword = secret("FIRMAMENT_KEY_PASSWORD") ?: secret("FIRMAMENT_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Signée avec la clé de debug pour pouvoir l'installer directement.
-            // Pour le Play Store, configurez votre propre signingConfig.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseKeystore != null) {
+                signingConfigs.getByName("release")
+            } else {
+                // Sans clé (fork, première compilation) : APK installable mais non interchangeable.
+                logger.warn("Firmament : FIRMAMENT_KEYSTORE absent, APK release signée avec la clé de debug.")
+                signingConfigs.getByName("debug")
+            }
         }
     }
 

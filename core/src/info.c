@@ -18,7 +18,7 @@ typedef struct {
 static ctx take(fm_engine *e)
 {
     ctx c;
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     fm_snapshot *s = fm_front(e);
     c.valid = s->valid;
     c.time = s->time;
@@ -26,7 +26,7 @@ static ctx take(fm_engine *e)
     c.unix_ms = s->unix_ms;
     memcpy(c.body, s->body, sizeof c.body);
     c.moon_phase = s->moon_phase_deg;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
     return c;
 }
 
@@ -43,6 +43,9 @@ static astro_body_t astro_body_for(fm_engine *e, fm_id id)
         return BODY_STAR1;
     case FM_KIND_CONSTELLATION:
         Astronomy_DefineStar(BODY_STAR1, c->con_list[i].center_ra_h, c->con_list[i].center_dec, 1000.0);
+        return BODY_STAR1;
+    case FM_KIND_DSO:
+        Astronomy_DefineStar(BODY_STAR1, c->dso[i].ra / 15.0, c->dso[i].dec, 1000.0);
         return BODY_STAR1;
     default: return BODY_INVALID;
     }
@@ -110,6 +113,27 @@ static const char *con_name(fm_catalog *cat, const char *abbr)
     return NULL;
 }
 
+/* « 37 500 années-lumière », « 2,5 millions d'années-lumière » */
+static void blight_years(fm_buf *b, double ly)
+{
+    if (ly >= 1e6) {
+        fm_bnum(b, ly / 1e6, ly >= 1e7 ? 0 : 1);
+        fm_bprintf(b, " millions d'années-lumière");
+    } else {
+        fm_bthousands(b, (long long)(ly + 0.5));
+        fm_bprintf(b, " années-lumière");
+    }
+}
+
+/* Instrument nécessaire, d'après la magnitude (approximatif pour les objets étendus). */
+static const char *dso_visibility(float mag)
+{
+    if (mag < 4.5f) return "Visible à l'œil nu";
+    if (mag < 6.5f) return "À l'œil nu sous un ciel noir, facile aux jumelles";
+    if (mag < 8.5f) return "Visible aux jumelles";
+    return "Petit télescope conseillé";
+}
+
 static void bkm(fm_buf *b, double km)
 {
     if (km > 1e8) { fm_bnum(b, km / 1e6, 1); fm_bprintf(b, " millions de km"); }
@@ -142,6 +166,13 @@ int fm_info(fm_engine *e, fm_id id, char *out, int size)
     } else if (kind == FM_KIND_CONSTELLATION) {
         const fm_constellation *k = &cat->con_list[idx];
         fm_bprintf(&b, "%s · %s (%s)\n", k->type ? k->type : "Constellation", k->latin, k->abbr);
+    } else if (kind == FM_KIND_DSO) {
+        const fm_dso *d = &cat->dso[idx];
+        const char *cn = con_name(cat, d->con);
+        fm_bprintf(&b, "%s", d->type);
+        if (strcmp(d->names.name, d->label) != 0) fm_bprintf(&b, " · %s", d->label);
+        if (cn) fm_bprintf(&b, " · %s", cn);
+        fm_bprintf(&b, "\n");
     } else {
         int slot = kind == FM_KIND_SUN ? 0 : 2 + idx;
         fm_bprintf(&b, "%s\n", cat->body_type[slot] ? cat->body_type[slot] : fm_kind_label(kind));
@@ -229,6 +260,19 @@ int fm_info(fm_engine *e, fm_id id, char *out, int size)
         bfacts(&b, k->facts, 10);
         break;
     }
+    case FM_KIND_DSO: {
+        const fm_dso *d = &cat->dso[idx];
+        fm_bprintf(&b, "Magnitude : ");
+        fm_bnum(&b, d->mag, 1);
+        fm_bprintf(&b, " · %s\nTaille apparente : ", dso_visibility(d->mag));
+        fm_bnum(&b, d->size, d->size < 10 ? 1 : 0);
+        fm_bprintf(&b, "′");
+        if (d->size >= 60) { fm_bprintf(&b, " (≈ "); fm_bnum(&b, d->size / 60, 1); fm_bprintf(&b, "°)"); }
+        if (d->dist_ly > 0) { fm_bprintf(&b, "\nDistance : ≈ "); blight_years(&b, d->dist_ly); }
+        fm_bprintf(&b, "\n");
+        bfacts(&b, d->facts, 10);
+        break;
+    }
     }
     if (b.len > 0 && out[b.len - 1] == '\n') out[--b.len] = 0;
     return b.len;
@@ -245,14 +289,14 @@ void fm_refresh_guide(fm_engine *e)
     double rise, set, az, alt;
     rise_set(e, &c, id, &rise, &set);
     fm_altaz(e, id, &az, &alt);
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     if (e->target == id) {
         e->guide_rise_ms = rise;
         e->guide_alt = alt;
         e->guide_rise_for = id;
         e->guide_rise_at = c.unix_ms;
     }
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
 }
 
 int fm_guide_text(fm_engine *e, double now_ms, char *out, int size)
@@ -286,10 +330,10 @@ int fm_status_text(fm_engine *e, double now_ms, char *out, int size)
 {
     fm_buf b = {out, size, 0};
     if (size > 0) out[0] = 0;
-    pthread_mutex_lock(&e->mu);
+    fm_mutex_lock(&e->mu);
     double lat = e->lat, lon = e->lon, az = e->view_az, alt = e->view_alt;
     int def = e->loc_default;
-    pthread_mutex_unlock(&e->mu);
+    fm_mutex_unlock(&e->mu);
     fm_bprintf(&b, "Visée %3.0f° %-3s · hauteur %+3.0f°\n", az, fm_compass(az), alt);
     fm_bnum(&b, fabs(lat), 3);
     fm_bprintf(&b, "°%s ", lat >= 0 ? "N" : "S");
@@ -297,7 +341,7 @@ int fm_status_text(fm_engine *e, double now_ms, char *out, int size)
     fm_bprintf(&b, "°%s%s · ", lon >= 0 ? "E" : "O", def ? " (position par défaut)" : "");
     time_t t = (time_t)(now_ms / 1000);
     struct tm tm;
-    localtime_r(&t, &tm);
+    fm_localtime(&t, &tm);
     fm_bprintf(&b, "%02d:%02d:%02d", tm.tm_hour, tm.tm_min, tm.tm_sec);
     return b.len;
 }
@@ -320,9 +364,9 @@ int fm_center_text(fm_engine *e, char *out, int size)
         break;
     }
     case FM_KIND_MOON: {
-        pthread_mutex_lock(&e->mu);
+        fm_mutex_lock(&e->mu);
         double phase = fm_front(e)->moon_phase_deg, frac = fm_front(e)->body[1].phase_fraction;
-        pthread_mutex_unlock(&e->mu);
+        fm_mutex_unlock(&e->mu);
         fm_bprintf(&b, "%s · %s\nÉclairée à %.0f %%\n", cat->body_type[1] ? cat->body_type[1] : "Lune",
                    phase_name(phase), frac * 100);
         bfacts(&b, cat->body_facts[1], 2);
@@ -350,6 +394,19 @@ int fm_center_text(fm_engine *e, char *out, int size)
         const fm_constellation *k = &cat->con_list[idx];
         fm_bprintf(&b, "%s%s\n", e->center_area ? "Vous visez · " : "", k->type ? k->type : "Constellation");
         bfacts(&b, k->facts, 3);
+        break;
+    }
+    case FM_KIND_DSO: {
+        const fm_dso *d = &cat->dso[idx];
+        const char *cn = con_name(cat, d->con);
+        fm_bprintf(&b, "%s", d->type);
+        if (strcmp(d->names.name, d->label) != 0) fm_bprintf(&b, " · %s", d->label);
+        if (cn) fm_bprintf(&b, " · %s", cn);
+        fm_bprintf(&b, "\nMagnitude ");
+        fm_bnum(&b, d->mag, 1);
+        if (d->dist_ly > 0) { fm_bprintf(&b, " · à ≈ "); blight_years(&b, d->dist_ly); }
+        fm_bprintf(&b, "\n%s\n", dso_visibility(d->mag));
+        bfacts(&b, d->facts, 2);
         break;
     }
     }

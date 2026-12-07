@@ -127,9 +127,15 @@ void fm_catalog_free(fm_catalog *c)
     for (int i = 0; i < c->ncon; i++) {
         fm_constellation *k = &c->con_list[i];
         free(k->latin); free(k->fr); free(k->seg); free(k->stars); free(k->type); free(k->facts);
+        free(k->opath_len); free(k->opts);
         names_free(&k->names);
     }
     free(c->con_list);
+    for (int i = 0; i < c->ndso; i++) {
+        free(c->dso[i].type); free(c->dso[i].facts);
+        names_free(&c->dso[i].names);
+    }
+    free(c->dso);
     for (int i = 0; i < FM_NBODIES; i++) names_free(&c->body_names[i]);
     memset(c, 0, sizeof *c);
 }
@@ -360,8 +366,112 @@ int fm_load_facts(fm_engine *e, const char *text, size_t len)
     return n;
 }
 
+/* messier.txt : « n|ra|dec|mag|taille|forme|constellation|nom|alias|type|distance|fait|fait… ». */
+int fm_load_messier(fm_engine *e, const char *text, size_t len)
+{
+    static const char *SHAPES[] = {"G", "GC", "OC", "NB", "PN"};
+    fm_catalog *c = &e->cat;
+    reader r = {text, text + len};
+    const char *line;
+    size_t l;
+    int cap = 0;
+    while (next_line(&r, &line, &l)) cap++;
+    c->dso = calloc((size_t)cap + 1, sizeof *c->dso);
+    r.p = text;
+    int n = 0;
+    while (next_line(&r, &line, &l) && n < cap) {
+        char *f[11];
+        int nf = split(line, l, '|', f, 11);
+        if (nf == 11) {
+            fm_dso *d = &c->dso[n];
+            snprintf(d->label, sizeof d->label, "M%d", atoi(f[0]));
+            d->ra = atof(f[1]);
+            d->dec = atof(f[2]);
+            d->mag = (float)atof(f[3]);
+            d->size = (float)atof(f[4]);
+            d->shape = FM_DSO_OPEN;
+            for (int k = 0; k < 5; k++) if (strcmp(f[5], SHAPES[k]) == 0) d->shape = k;
+            snprintf(d->con, sizeof d->con, "%s", f[6]);
+            names_init(&d->names, f[7], f[8], NULL);
+            d->type = fm_strdup(f[9]);
+            d->dist_ly = atof(f[10]);
+            /* le reste de la ligne : faits séparés par '|' */
+            const char *rest = line;
+            for (int k = 0; k < 11 && rest; k++) {
+                rest = memchr(rest, '|', (size_t)(line + l - rest));
+                if (rest) rest++;
+            }
+            d->facts = rest ? fm_strndup(rest, (size_t)(line + l - rest)) : fm_strdup("");
+            for (char *p = d->facts; *p; p++) if (*p == '|') *p = '\n';
+            d->eqj[0] = cos(d->dec * DEG) * cos(d->ra * DEG);
+            d->eqj[1] = cos(d->dec * DEG) * sin(d->ra * DEG);
+            d->eqj[2] = sin(d->dec * DEG);
+            n++;
+        }
+        free_fields(f, nf);
+    }
+    c->ndso = n;
+    for (int i = 0; i < 2; i++) {
+        free(e->snaps[i].dso_vec);
+        e->snaps[i].dso_vec = calloc((size_t)n * 3 + 3, sizeof(float));
+    }
+    return n;
+}
+
+/* outlines.txt : « abbr|ad,déc ad,déc …|… », un tracé par champ. Renvoie le nombre de contours. */
+int fm_load_outlines(fm_engine *e, const char *text, size_t len)
+{
+    fm_catalog *c = &e->cat;
+    reader r = {text, text + len};
+    const char *line;
+    size_t l;
+    int n = 0;
+    while (next_line(&r, &line, &l)) {
+        const char *bar = memchr(line, '|', l);
+        if (!bar || bar - line > 3) continue;
+        fm_constellation *k = NULL;
+        for (int i = 0; i < c->ncon; i++)
+            if (strncmp(c->con_list[i].abbr, line, (size_t)(bar - line)) == 0 && c->con_list[i].abbr[bar - line] == 0)
+                k = &c->con_list[i];
+        if (!k) continue;
+        int npaths = 0, npts = 0;
+        for (const char *p = bar; p < line + l; p++) {
+            if (*p == '|') npaths++;
+            else if (*p == ',') npts++;
+        }
+        free(k->opath_len); free(k->opts);
+        k->opath_len = calloc((size_t)npaths, sizeof *k->opath_len);
+        k->opts = calloc((size_t)npts * 3 + 3, sizeof *k->opts);
+        k->nopath = 0;
+        char *buf = fm_strndup(bar, (size_t)(line + l - bar));
+        int m = 0;
+        for (char *p = buf; *p && k->nopath < npaths;) {
+            if (*p != '|') { p++; continue; }
+            p++;
+            int count = 0;
+            while (*p && *p != '|' && m < npts) {
+                char *end;
+                double ra = strtod(p, &end);
+                if (end == p || *end != ',') break;
+                double dec = strtod(end + 1, &end);
+                k->opts[3 * m] = (float)(cos(dec * DEG) * cos(ra * DEG));
+                k->opts[3 * m + 1] = (float)(cos(dec * DEG) * sin(ra * DEG));
+                k->opts[3 * m + 2] = (float)sin(dec * DEG);
+                m++; count++;
+                p = end;
+                while (*p == ' ') p++;
+            }
+            k->opath_len[k->nopath++] = count;
+        }
+        free(buf);
+        n++;
+    }
+    return n;
+}
+
 int fm_star_count(const fm_engine *e) { return e->cat.n; }
 int fm_constellation_count(const fm_engine *e) { return e->cat.ncon; }
+int fm_dso_count(const fm_engine *e) { return e->cat.ndso; }
 
 /* ---- Noms et recherche ------------------------------------------------------------------ */
 
@@ -375,6 +485,7 @@ static const fm_names *names_of(fm_engine *e, fm_id id)
     case FM_KIND_PLANET: return (i >= 0 && i < 7) ? &c->body_names[2 + i] : NULL;
     case FM_KIND_CONSTELLATION: return (i >= 0 && i < c->ncon) ? &c->con_list[i].names : NULL;
     case FM_KIND_STAR: return (i >= 0 && i < c->n && c->name[i] >= 0) ? &c->star_names[c->name[i]] : NULL;
+    case FM_KIND_DSO: return (i >= 0 && i < c->ndso) ? &c->dso[i].names : NULL;
     default: return NULL;
     }
 }
@@ -395,6 +506,7 @@ const char *fm_kind_label(int kind)
     case FM_KIND_PLANET: return "Planète";
     case FM_KIND_STAR: return "Étoile";
     case FM_KIND_CONSTELLATION: return "Constellation";
+    case FM_KIND_DSO: return "Ciel profond";
     default: return "";
     }
 }
@@ -404,7 +516,12 @@ int fm_describe_short(fm_engine *e, fm_id id, char *out, int size)
     fm_buf b = {out, size, 0};
     if (size > 0) out[0] = 0;
     const fm_names *n = names_of(e, id);
-    fm_bprintf(&b, "%s", fm_kind_label(FM_ID_KIND(id)));
+    if (FM_ID_KIND(id) == FM_KIND_DSO && n) {
+        /* « Galaxie spirale · M31 » (ou « · NGC 7089 » quand le nom est déjà « M2 ») */
+        fm_bprintf(&b, "%s", e->cat.dso[FM_ID_INDEX(id)].type);
+    } else {
+        fm_bprintf(&b, "%s", fm_kind_label(FM_ID_KIND(id)));
+    }
     if (n && n->aliases[0]) {
         const char *c = strchr(n->aliases, ',');
         int l = c ? (int)(c - n->aliases) : (int)strlen(n->aliases);
@@ -439,7 +556,7 @@ int fm_search(fm_engine *e, const char *query, fm_id *out, int max)
     fm_catalog *c = &e->cat;
     char q[256];
     fm_fold(query ? query : "", q, sizeof q);
-    int total = FM_NBODIES + c->ncon + c->nnames;
+    int total = FM_NBODIES + c->ncon + c->ndso + c->nnames;
     int n = 0;
     for (int pass = 2; pass >= (q[0] ? 1 : 2); pass--) {
         for (int t = 0; t < total && n < max; t++) {
@@ -448,7 +565,8 @@ int fm_search(fm_engine *e, const char *query, fm_id *out, int max)
             else if (t == 1) id = FM_ID(FM_KIND_MOON, 0);
             else if (t < FM_NBODIES) id = FM_ID(FM_KIND_PLANET, t - 2);
             else if (t < FM_NBODIES + c->ncon) id = FM_ID(FM_KIND_CONSTELLATION, t - FM_NBODIES);
-            else id = FM_ID(FM_KIND_STAR, c->name_star[c->star_order[t - FM_NBODIES - c->ncon]]);
+            else if (t < FM_NBODIES + c->ncon + c->ndso) id = FM_ID(FM_KIND_DSO, t - FM_NBODIES - c->ncon);
+            else id = FM_ID(FM_KIND_STAR, c->name_star[c->star_order[t - FM_NBODIES - c->ncon - c->ndso]]);
             const fm_names *nm = names_of(e, id);
             if (!nm) continue;
             int m = q[0] ? match(nm->keys, q) : 2;

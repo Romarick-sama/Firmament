@@ -16,8 +16,10 @@ Sorties (app/src/main/assets/, lues par core/src/catalog.c) :
   constellations.txt  abbr|latin|français|alias|hr-hr hr-hr …
   names.txt           hr|nom|alias, alias
   facts.txt           clé|type|fait|fait…   (clé : body:Mars, hr:2491, con:Ori)
+  messier.txt         n|ra|dec|mag|taille|forme|constellation|nom|alias|type|distance|fait|fait…
 
 Fiches de connaissances : data-src/facts.json (rédigées pour le projet, CC0).
+Catalogue de Messier : data-src/messier.json (saisi et rédigé pour le projet, CC0).
 
 Usage : python3 tools/build_data.py
 """
@@ -217,6 +219,38 @@ class Resolver:
         return min(cands, key=lambda s: s["mag"])
 
 
+MESSIER_SHAPES = {"G", "GC", "OC", "NB", "PN"}
+
+
+def build_messier(objs, abbrs, errors):
+    """Lignes de messier.txt, avec validation du catalogue."""
+    out = []
+    if sorted(o["m"] for o in objs) != list(range(1, 111)):
+        errors.append("messier.json : il faut M1 à M110, chacun une fois")
+    for o in objs:
+        tag = f"messier.json M{o['m']}"
+        h, mm = o["ra"].split()
+        ra = (int(h) + float(mm) / 60) * 15
+        sign = -1 if o["dec"].startswith("-") else 1
+        d, dm = o["dec"].lstrip("+-").split()
+        dec = sign * (int(d) + float(dm) / 60)
+        if not (0 <= ra < 360 and -90 <= dec <= 90):
+            errors.append(f"{tag} : position invalide")
+        if o["shape"] not in MESSIER_SHAPES:
+            errors.append(f"{tag} : forme « {o['shape']} » inconnue")
+        if o["con"] not in abbrs:
+            errors.append(f"{tag} : constellation « {o['con']} » inconnue")
+        aliases = [f"M{o['m']}", o["ngc"]] + [a.strip() for a in o.get("en", "").split(",") if a.strip()]
+        aliases.append(f"M {o['m']}")       # recherche « M 31 »
+        name = o.get("fr") or aliases.pop(0)
+        fields = [str(o["m"]), f"{ra:.4f}", f"{dec:.4f}", f"{o['mag']:.1f}", f"{o['size']:g}", o["shape"],
+                  o["con"], name, ", ".join(aliases), o["type"], str(o["dist"])] + o.get("facts", [])
+        if any("|" in x or "\n" in x for x in fields):
+            errors.append(f"{tag} : « | » ou retour à la ligne interdit")
+        out.append("|".join(fields))
+    return out
+
+
 def unit(ra, dec):
     a, d = math.radians(ra), math.radians(dec)
     return (math.cos(d) * math.cos(a), math.cos(d) * math.sin(a), math.sin(d))
@@ -305,6 +339,34 @@ def main():
         f.write("# Fiches de connaissances (CC0) - générées depuis data-src/facts.json\n# clé|type|faits…\n")
         f.write("\n".join(fact_lines) + "\n")
     print(f"facts.txt : {len(fact_lines)} fiches")
+
+    with open(os.path.join(SRC, "messier.json"), encoding="utf-8") as f:
+        messier = json.load(f)["objects"]
+    messier_lines = build_messier(messier, set(abbrs), errors)
+    with open(os.path.join(ASSETS, "messier.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("# Catalogue de Messier (CC0) - généré depuis data-src/messier.json\n"
+                "# n|ra|dec|mag|taille|forme|constellation|nom|alias|type|distance|faits…\n")
+        f.write("\n".join(messier_lines) + "\n")
+    print(f"messier.txt : {len(messier_lines)} objets")
+
+    import outlines     # tools/outlines.py : projection et lissage des contours
+    with open(os.path.join(SRC, "outlines.json"), encoding="utf-8") as f:
+        drawn = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    outline_lines = []
+    for abbr, entry in drawn.items():
+        if abbr not in abbrs:
+            errors.append(f"outlines.json : constellation « {abbr} » inconnue")
+            continue
+        paths = outlines.sky_paths(entry)
+        outline_lines.append("|".join([abbr] + [" ".join(f"{ra:.3f},{dec:.3f}" for ra, dec in p) for p in paths]))
+    missing = [a for a in abbrs if a not in drawn]
+    if missing:
+        errors.append(f"outlines.json : {len(missing)} constellations sans contour ({' '.join(missing)})")
+    with open(os.path.join(ASSETS, "outlines.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("# Contours dessinés des constellations (CC0) - générés depuis data-src/outlines.json\n"
+                "# abbr|ad,déc ad,déc …|… (un tracé par champ, degrés J2000)\n")
+        f.write("\n".join(outline_lines) + "\n")
+    print(f"outlines.txt : {len(outline_lines)} contours")
 
     for w in warnings:
         print("AVERTISSEMENT", w)
